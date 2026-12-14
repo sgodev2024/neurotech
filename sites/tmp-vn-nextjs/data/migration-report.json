@@ -1,0 +1,12 @@
+{
+  "pages": 120,
+  "assets": 1072,
+  "failures": {
+    "/thanh-toan": "HTTP Error 404: Not Found",
+    "https://tmp.vn/storage/app/media/uploaded-files/%E1%BA%A3nh%20cu%E1%BB%91i%20th%C3%B4ng%20tin%20s%E1%BA%A3n%20ph%E1%BA%A9m.jpg": "HTTP Error 404: Not Found",
+    "https://tmp.vn/storage/app/media/uploaded-files/TMP-44.jpg": "HTTP Error 404: Not Found",
+    "https://tmp.vn/thanh-pham/_thumbs/CALCIUM%20%26%20MAGNESIUM%20%2B%20D3%20KH%C6%AF%C6%A0NG%20TH%E1%BA%A2O%20%C4%90AN/010826%20-%2026.TP.170%20-%20TPBVSK%20Calci%20%25%20Mange%20%2B%20D3%20KT%C4%90.jpg.webp": "HTTP Error 403: Forbidden"
+  },
+  "source": "https://tmp.vn",
+  "syncedAt": "2026-12-05T10:05:18Z"
+}

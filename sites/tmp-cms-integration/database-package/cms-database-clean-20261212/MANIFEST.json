@@ -1,0 +1,22 @@
+{
+  "01-schema-only.sql": {
+    "bytes": 44396,
+    "sha256": "6b0ca9acfd8ab054f0ba9ed42cf6c5a0b2a7b86d24d12c2241897fdbe1de2510"
+  },
+  "02-cms-clean-ready.sql": {
+    "bytes": 80810,
+    "sha256": "5e8647bcbce9095fa2675d7c906e2a7955ef90df9008d6e4eb3b5fb86a044e30"
+  },
+  "HUONG-DAN.md": {
+    "bytes": 3756,
+    "sha256": "8fc8d3c86dfa33ec2b9ca7740bc06c848caa879026372299cc4a4de6130afae4"
+  },
+  "VALIDATION.json": {
+    "bytes": 494,
+    "sha256": "38b8ed6a5ddee7f6df6130fe0a43f6425e58c8089bfbadb15783158daf523fd6"
+  },
+  "expected-counts.json": {
+    "bytes": 1298,
+    "sha256": "3db3494c908cb2a21a69badb92cba3edfb500ea8bd4a22cbc63330e994a20618"
+  }
+}

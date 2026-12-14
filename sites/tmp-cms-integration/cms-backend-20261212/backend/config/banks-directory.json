@@ -1,0 +1,382 @@
+[
+  {
+    "bin": "970415",
+    "name": "VietinBank - Ngân hàng TMCP Công thương Việt Nam",
+    "code": "ICB"
+  },
+  {
+    "bin": "970436",
+    "name": "Vietcombank - Ngân hàng TMCP Ngoại Thương Việt Nam",
+    "code": "VCB"
+  },
+  {
+    "bin": "970418",
+    "name": "BIDV - Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+    "code": "BIDV"
+  },
+  {
+    "bin": "970405",
+    "name": "Agribank - Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+    "code": "VBA"
+  },
+  {
+    "bin": "970448",
+    "name": "OCB - Ngân hàng TMCP Phương Đông",
+    "code": "OCB"
+  },
+  {
+    "bin": "970422",
+    "name": "MBBank - Ngân hàng TMCP Quân đội",
+    "code": "MB"
+  },
+  {
+    "bin": "970407",
+    "name": "Techcombank - Ngân hàng TMCP Kỹ thương Việt Nam",
+    "code": "TCB"
+  },
+  {
+    "bin": "970416",
+    "name": "ACB - Ngân hàng TMCP Á Châu",
+    "code": "ACB"
+  },
+  {
+    "bin": "970432",
+    "name": "VPBank - Ngân hàng TMCP Việt Nam Thịnh Vượng",
+    "code": "VPB"
+  },
+  {
+    "bin": "970423",
+    "name": "TPBank - Ngân hàng TMCP Tiên Phong",
+    "code": "TPB"
+  },
+  {
+    "bin": "970403",
+    "name": "Sacombank - Ngân hàng TMCP Sài Gòn Tài Lộc",
+    "code": "STB"
+  },
+  {
+    "bin": "970437",
+    "name": "HDBank - Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh",
+    "code": "HDB"
+  },
+  {
+    "bin": "970454",
+    "name": "VietCapitalBank - Ngân hàng TMCP Bản Việt",
+    "code": "VCCB"
+  },
+  {
+    "bin": "970429",
+    "name": "SCB - Ngân hàng TMCP Sài Gòn",
+    "code": "SCB"
+  },
+  {
+    "bin": "970441",
+    "name": "VIB - Ngân hàng TMCP Quốc tế Việt Nam",
+    "code": "VIB"
+  },
+  {
+    "bin": "970443",
+    "name": "SHB - Ngân hàng TMCP Sài Gòn - Hà Nội",
+    "code": "SHB"
+  },
+  {
+    "bin": "970431",
+    "name": "Eximbank - Ngân hàng TMCP Xuất Nhập khẩu Việt Nam",
+    "code": "EIB"
+  },
+  {
+    "bin": "970426",
+    "name": "MSB - Ngân hàng TMCP Hàng Hải",
+    "code": "MSB"
+  },
+  {
+    "bin": "546034",
+    "name": "CAKE - TMCP Việt Nam Thịnh Vượng - Ngân hàng số CAKE by VPBank",
+    "code": "CAKE"
+  },
+  {
+    "bin": "546035",
+    "name": "Ubank - TMCP Việt Nam Thịnh Vượng - Ngân hàng số Ubank by VPBank",
+    "code": "Ubank"
+  },
+  {
+    "bin": "963388",
+    "name": "Timo - Ngân hàng số Timo by Ban Viet Bank (Timo by Ban Viet Bank)",
+    "code": "TIMO"
+  },
+  {
+    "bin": "971005",
+    "name": "ViettelMoney - Tổng Công ty Dịch vụ số Viettel - Chi nhánh tập đoàn công nghiệp viễn thông Quân Đội",
+    "code": "VTLMONEY"
+  },
+  {
+    "bin": "971011",
+    "name": "VNPTMoney - Trung tâm dịch vụ tài chính số VNPT- Chi nhánh Tổng công ty truyền thông (VNPT Fintech)",
+    "code": "VNPTMONEY"
+  },
+  {
+    "bin": "970400",
+    "name": "SaigonBank - Ngân hàng TMCP Sài Gòn Công Thương",
+    "code": "SGICB"
+  },
+  {
+    "bin": "970409",
+    "name": "BacABank - Ngân hàng TMCP Bắc Á",
+    "code": "BAB"
+  },
+  {
+    "bin": "971133",
+    "name": "PVcomBank Pay - Ngân hàng số PVcomBank",
+    "code": "PVDB"
+  },
+  {
+    "bin": "971025",
+    "name": "MoMo - CTCP Dịch Vụ Di Động Trực Tuyến",
+    "code": "momo"
+  },
+  {
+    "bin": "970412",
+    "name": "PVcomBank - Ngân hàng TMCP Đại Chúng Việt Nam",
+    "code": "PVCB"
+  },
+  {
+    "bin": "970414",
+    "name": "MBV - Ngân hàng TNHH MTV Việt Nam Hiện Đại",
+    "code": "MBV"
+  },
+  {
+    "bin": "970419",
+    "name": "NCB - Ngân hàng TMCP Quốc Dân",
+    "code": "NCB"
+  },
+  {
+    "bin": "970424",
+    "name": "ShinhanBank - Ngân hàng TNHH MTV Shinhan Việt Nam",
+    "code": "SHBVN"
+  },
+  {
+    "bin": "970425",
+    "name": "ABBANK - Ngân hàng TMCP An Bình",
+    "code": "ABB"
+  },
+  {
+    "bin": "970427",
+    "name": "VietABank - Ngân hàng TMCP Việt Á",
+    "code": "VAB"
+  },
+  {
+    "bin": "970428",
+    "name": "NamABank - Ngân hàng TMCP Nam Á",
+    "code": "NAB"
+  },
+  {
+    "bin": "970430",
+    "name": "PGBank - Ngân hàng TMCP Thịnh vượng và Phát triển",
+    "code": "PGB"
+  },
+  {
+    "bin": "970433",
+    "name": "VietBank - Ngân hàng TMCP Việt Nam Thương Tín",
+    "code": "VIETBANK"
+  },
+  {
+    "bin": "970438",
+    "name": "BaoVietBank - Ngân hàng TMCP Bảo Việt",
+    "code": "BVB"
+  },
+  {
+    "bin": "970440",
+    "name": "SeABank - Ngân hàng TMCP Đông Nam Á",
+    "code": "SEAB"
+  },
+  {
+    "bin": "970446",
+    "name": "COOPBANK - Ngân hàng Hợp tác xã Việt Nam",
+    "code": "COOPBANK"
+  },
+  {
+    "bin": "970449",
+    "name": "LPBank - Ngân hàng TMCP Lộc Phát Việt Nam",
+    "code": "LPB"
+  },
+  {
+    "bin": "970452",
+    "name": "KienLongBank - Ngân hàng TMCP Kiên Long",
+    "code": "KLB"
+  },
+  {
+    "bin": "668888",
+    "name": "KBank - Ngân hàng Đại chúng TNHH Kasikornbank",
+    "code": "KBank"
+  },
+  {
+    "bin": "970466",
+    "name": "KEBHanaHCM - Ngân hàng KEB Hana – Chi nhánh Thành phố Hồ Chí Minh",
+    "code": "KEBHANAHCM"
+  },
+  {
+    "bin": "970467",
+    "name": "KEBHANAHN - Ngân hàng KEB Hana – Chi nhánh Hà Nội",
+    "code": "KEBHANAHN"
+  },
+  {
+    "bin": "977777",
+    "name": "MAFC - Công ty Tài chính TNHH MTV Mirae Asset (Việt Nam) ",
+    "code": "MAFC"
+  },
+  {
+    "bin": "999888",
+    "name": "VBSP - Ngân hàng Chính sách Xã hội",
+    "code": "VBSP"
+  },
+  {
+    "bin": "963668",
+    "name": "BNP HN - Ngân hàng BNP Paribas – Chi nhánh Hà Nội",
+    "code": "BNP HN"
+  },
+  {
+    "bin": "555666",
+    "name": "BIDC - Ngân hàng Đầu Tư Và Phát Triển Campuchia - Chi nhánh Hà Nội",
+    "code": "BIDC"
+  },
+  {
+    "bin": "963666",
+    "name": "BNP HCM - Ngân hàng BNP Paribas – Chi nhánh Thành phố Hồ Chí Minh",
+    "code": "BNP HCM"
+  },
+  {
+    "bin": "971101",
+    "name": "ZaloPay - Ví điện tử ZaloPay",
+    "code": "ZALOPAY"
+  },
+  {
+    "bin": "963688",
+    "name": "BOCHK - Ngân hàng Bank of China (Hong Kong) Limited – Chi nhánh Hồ Chí Minh",
+    "code": "BOCHK"
+  },
+  {
+    "bin": "970465",
+    "name": "BSP - Ngân hàng SinoPac - Chi nhánh Thành phố Hồ Chí Minh",
+    "code": "BSP"
+  },
+  {
+    "bin": "168999",
+    "name": "CUBHCM - Ngân hàng Cathay United Bank – Chi nhánh Hồ Chí Minh",
+    "code": "CUBHCM"
+  },
+  {
+    "bin": "963686",
+    "name": "ESUN - Ngân hàng Thương mại TNHH E.SUN – Chi nhánh Đồng Nai (ESUNBANK)",
+    "code": "ESUN"
+  },
+  {
+    "bin": "963669",
+    "name": "ICBC - Ngân hàng Công thương Trung Quốc – Chi nhánh thành phố Hà Nội",
+    "code": "ICBC"
+  },
+  {
+    "bin": "971032",
+    "name": "MVAS - Trung tâm Dịch vụ số Mobifone – Chi nhánh Tổng Công ty viễn thông Mobifone",
+    "code": "MVAS"
+  },
+  {
+    "bin": "963326",
+    "name": "TNEX - TNEX by MSB",
+    "code": "TNEX"
+  },
+  {
+    "bin": "458761",
+    "name": "HSBC - Ngân hàng TNHH MTV HSBC (Việt Nam)",
+    "code": "HSBC"
+  },
+  {
+    "bin": "970442",
+    "name": "HongLeong - Ngân hàng TNHH MTV Hong Leong Việt Nam",
+    "code": "HLBVN"
+  },
+  {
+    "bin": "970455",
+    "name": "IBKHN - Ngân hàng Công nghiệp Hàn Quốc - Chi nhánh Hà Nội",
+    "code": "IBK - HN"
+  },
+  {
+    "bin": "970456",
+    "name": "IBKHCM - Ngân hàng Công nghiệp Hàn Quốc - Chi nhánh TP. Hồ Chí Minh",
+    "code": "IBK - HCM"
+  },
+  {
+    "bin": "970434",
+    "name": "IndovinaBank - Ngân hàng TNHH Indovina",
+    "code": "IVB"
+  },
+  {
+    "bin": "970406",
+    "name": "Vikki - Ngân hàng TNHH Một thành viên số Vikki",
+    "code": "Vikki"
+  },
+  {
+    "bin": "801011",
+    "name": "Nonghyup - Ngân hàng Nonghyup - Chi nhánh Hà Nội",
+    "code": "NHB HN"
+  },
+  {
+    "bin": "796500",
+    "name": "DBSBank - DBS Bank Ltd - Chi nhánh Thành phố Hồ Chí Minh",
+    "code": "DBS"
+  },
+  {
+    "bin": "970439",
+    "name": "PublicBank - Ngân hàng TNHH MTV Public Việt Nam",
+    "code": "PBVN"
+  },
+  {
+    "bin": "970410",
+    "name": "StandardChartered - Ngân hàng TNHH MTV Standard Chartered Bank Việt Nam",
+    "code": "SCVN"
+  },
+  {
+    "bin": "533948",
+    "name": "Citibank - Ngân hàng Citibank, N.A. - Chi nhánh Hà Nội",
+    "code": "CITIBANK"
+  },
+  {
+    "bin": "422589",
+    "name": "CIMB - Ngân hàng TNHH MTV CIMB Việt Nam",
+    "code": "CIMB"
+  },
+  {
+    "bin": "970458",
+    "name": "UnitedOverseas - Ngân hàng United Overseas - Chi nhánh TP. Hồ Chí Minh",
+    "code": "UOB"
+  },
+  {
+    "bin": "970444",
+    "name": "CBBank - Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)",
+    "code": "CBB"
+  },
+  {
+    "bin": "970408",
+    "name": "GPBank - Ngân hàng Thương mại TNHH MTV Dầu Khí Toàn Cầu",
+    "code": "GPB"
+  },
+  {
+    "bin": "970421",
+    "name": "VRB - Ngân hàng Liên doanh Việt - Nga",
+    "code": "VRB"
+  },
+  {
+    "bin": "970457",
+    "name": "Woori - Ngân hàng TNHH MTV Woori Việt Nam",
+    "code": "WVN"
+  },
+  {
+    "bin": "970462",
+    "name": "KookminHN - Ngân hàng Kookmin - Chi nhánh Hà Nội",
+    "code": "KBHN"
+  },
+  {
+    "bin": "970463",
+    "name": "KookminHCM - Ngân hàng Kookmin - Chi nhánh Thành phố Hồ Chí Minh",
+    "code": "KBHCM"
+  }
+]

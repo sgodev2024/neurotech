@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": [
+    "Published CMS product and article returned",
+    "Missing CSRF rejected",
+    "Cross-origin mutation rejected",
+    "Session cart add and read",
+    "Stock enforcement",
+    "Disabled payment rejected",
+    "Server-priced checkout preview",
+    "Real test order created; browser total ignored",
+    "Duplicate submit returns same order",
+    "Stock decremented once",
+    "Order visible only to owning session",
+    "Purchased cart lines removed",
+    "Dynamic CMS slug served without snapshot"
+  ],
+  "orderId": "AV-JPYUPBJY9ZVH",
+  "checkedAt": "2026-12-12T14:26:54.863Z",
+  "environment": "Pre-Docker Laravel/SQLite integration fixture",
+  "dockerMysqlVerified": false
+}

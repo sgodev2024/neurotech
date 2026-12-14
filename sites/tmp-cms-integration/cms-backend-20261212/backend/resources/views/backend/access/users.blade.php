@@ -1,0 +1,13 @@
+@extends('backend.layouts.master')
+@section('title','Người dùng')
+@section('content')
+<div class="d-flex align-items-center justify-content-between mb-4"><div><h2>Người dùng</h2><p class="text-muted mb-0">Quản lý tài khoản quản trị và khách hàng.</p></div>
+@if(\App\Services\AdminAccess::allows(auth('admin')->user(),'users',true))<a class="btn btn-primary" href="{{ route('admin.access-users.create') }}"><i class="fas fa-user-plus me-1"></i> Thêm người dùng</a>@endif</div>
+@include('backend.access.messages')
+<div class="card"><div class="card-body"><form method="get" class="row g-3 mb-4"><div class="col-md-6"><input class="form-control" name="q" value="{{ request('q') }}" placeholder="Tìm tên, email, số điện thoại" aria-label="Tìm người dùng"></div><div class="col-md-4"><select name="type" class="form-select" aria-label="Loại tài khoản"><option value="">Tất cả tài khoản</option><option value="admin" @selected(request('type')==='admin')>Quản trị</option><option value="customer" @selected(request('type')==='customer')>Khách hàng</option></select></div><div class="col-md-2"><button class="btn btn-primary">Tìm kiếm</button></div></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Người dùng</th><th>Liên hệ</th><th>Nhóm quyền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@forelse($users as $item)<tr><td><strong>{{ $item->name }}</strong><small class="d-block text-muted">#{{ $item->id }} @if($item->id===auth('admin')->id()) · Tài khoản của bạn @endif</small></td><td>{{ $item->email }}<small class="d-block text-muted">{{ $item->phone }}</small></td><td>{{ (int)$item->role_id===1 ? ($item->accessRole?->name ?? 'Quản trị toàn quyền') : 'Khách hàng' }}</td><td><span class="badge {{ $item->is_active?'bg-success':'bg-secondary' }}">{{ $item->is_active?'Đang hoạt động':'Đã khóa' }}</span></td><td>
+@if(\App\Services\AdminAccess::allows(auth('admin')->user(),'users',true))<div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.access-users.edit',$item) }}">Sửa</a>@if($item->id!==auth('admin')->id())<form method="post" action="{{ route('admin.access-users.destroy',$item) }}" onsubmit="return confirm('Xóa người dùng này? Tài khoản có đơn hàng cần được khóa thay vì xóa.')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Xóa</button></form>@endif</div>@endif
+</td></tr>@empty<tr><td colspan="5" class="text-center text-muted py-4">Không tìm thấy người dùng.</td></tr>@endforelse
+</tbody></table></div><div class="mt-3">{{ $users->links('pagination::bootstrap-5') }}</div></div></div>
+@endsection

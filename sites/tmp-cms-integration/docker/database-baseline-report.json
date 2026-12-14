@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "database": "thai_minh_cms",
+  "engine": "MySQL 8.0.46 / Docker",
+  "tableCount": 54,
+  "rowMismatches": [],
+  "missingMigrations": [],
+  "checkedBeforeFixtures": true,
+  "checkedDate": "2026-12-13"
+}

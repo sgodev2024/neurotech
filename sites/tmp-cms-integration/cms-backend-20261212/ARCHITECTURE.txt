@@ -1,0 +1,100 @@
+AN VINH — SINGLE-ORIGIN APPLICATION STANDARD
+
+Ownership
+frontend/src/app: public pages, canonical URLs, metadata, sitemap and robots.
+frontend/src/features: business UI. Shared UI belongs in components.
+backend/app/Http/Controllers/Api: versioned JSON contracts.
+backend/app/Services: business rules; never duplicate pricing/stock checks in UI.
+backend/resources/views/backend and auth: administrator UI only.
+backend/resources/views/api, email(s), invoices: PDFs and transactional email.
+docker/gateway/default.conf: sole public routing boundary.
+
+Public entry point
+http://localhost:3107/ -> Next.js (200, no platform redirect).
+/admin and /admin/* -> Laravel admin, same host and port.
+/api/* and /sanctum/* -> Laravel, same origin and session cookies.
+Database media and admin assets -> Laravel; Next /products and /_next -> Next.
+The api and web containers expose ports only inside the Compose network.
+MySQL localhost:3307 is a loopback development database port, not a website.
+No API_PORT website is published. Use compose exec for backend diagnostics.
+
+URL policy
+Current product URL: /category-slug/product-slug.
+Next owns explicit legacy /san-pham/product-slug and bare product-slug redirects.
+308 is reserved for a changed canonical URL, never for Laravel-to-Next hopping.
+Do not redirect unknown URLs to home. Return 404.
+Internal links must point directly at the current canonical URL.
+Admin uses config(app.frontend_url) for public links, never a Blade product route.
+
+Cookies and security
+API requests keep Laravel session/CSRF and auth rules. Gateway forwards host,
+client address and scheme. Do not cache authenticated HTML or API responses.
+The edge overwrites client forwarding headers; backend is not host-published.
+Production: replace local origin through configuration, terminate HTTPS at the
+trusted edge, set secure cookies, APP_ENV=production and APP_DEBUG=false.
+This local configuration does not install TLS certificates or deploy production.
+Uploads/file browser retain admin authentication. Do not enable legacy public
+cart/payment/auth POST routes; use the versioned API.
+
+Developer workflow
+1. Run scripts/start.ps1. It generates missing local secrets, builds, starts
+   MySQL/API, imports only into an empty local database, then starts web/gateway.
+2. Visit / and /admin/login through localhost:3107.
+3. Run scripts/verify-storefront-routing.py and scripts/check-admin.py.
+4. Run backend feature tests on an isolated testing database (never local MySQL).
+5. Run frontend typecheck/tests and rebuild changed images before HTTP checks.
+6. Add a regression test when changing route ownership or API contracts.
+7. Keep Composer/npm lockfiles; never copy vendor/node_modules into a template.
+
+Cleanup and recovery
+Removed storefront files and SHA256 are listed in storefront-cleanup-manifest.json.
+The local ZIP is under backups/ and is excluded from image/source distribution.
+Shared models/services, real product media, admin, emails and PDF views remain.
+Old Blade-only tests are archived in backups/retired-blade-tests.zip with a list
+in retired-blade-tests.json. Mixed admin/domain tests remain for maintenance.
+Rollback must restore source AND the prior Compose topology; do not restore
+legacy public routes into the single-origin deployment.
+Never delete MySQL/storage volumes as part of source cleanup.
+
+Future projects
+Use this separation of ownership for new projects. Initialize supported Laravel
+and Next versions with fresh locks and unique secrets/project/volume names.
+Do not use An Vinh database, branding, backups or the old Hương Chất storefront
+as starter data. The existing v1 structure template remains an immutable snapshot;
+this architecture is the application standard for the gateway-based version.
+
+Docker frontend uses Next standalone output, static assets and public only.
+Build tools and the full source/node_modules tree stay in the build stage.
+
+TEST MAINTENANCE: the 24 API/routing tests pass (113 assertions). The historical
+backend suite is not green; see backend-test-maintenance.json. Its pre-existing
+database fixture assumptions and legacy rendering tests require separate migration.
+Retired method originals and their inventory are kept in backups/ and docs/.
+
+CATALOG PERFORMANCE
+Public storefront reads use their own finite quota (1200/min per source IP);
+write/auth quotas remain unchanged. Next SSR requests share a server IP.
+Next caches public snapshot fetches for 2 seconds and explicitly waits for a
+request before fetching; Docker builds must not depend on a running database.
+Browser navigation refreshes its public snapshot at most once per 10 seconds.
+Cart, account, quote and checkout responses are never stored in this public cache.
+Monthly pricing context lasts one request; category traversal uses loaded data.
+ProductObserver generating a Laravel sitemap was retired; Next owns sitemap.
+Regression tests cover query growth, quota isolation and price precedence.
+
+BROWSER NAVIGATION PERFORMANCE
+Route middleware reads /api/v1/storefront/routes (slugs/types/canonical URLs only).
+Full public snapshots are reserved for rendering and explicit public refreshes.
+Dense navigation and product grids disable automatic viewport/hover prefetch;
+Next client navigation remains enabled when a user clicks a link.
+All database media prefixes, including /testing-products, must bypass Next routing.
+Browser regression: scripts/browser-performance.cjs (requires Playwright installed
+in the test environment; PLAYWRIGHT_MODULE may identify an existing installation).
+Reports include actual browser requests, image failures, JS errors and click time.
+Do not equate container HTTP timings with browser load or interaction timings.
+
+Frontend readiness fetches the real SSR homepage, not merely the API proxy.
+This warms the public route and verifies renderability before the service is healthy.
+
+Client transition standard: see NAVIGATION.txt. Global collapsing route loading
+was removed; internal navigation uses the shared navigation component.

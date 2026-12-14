@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="clone-workflow"><h1>Không tìm thấy trang</h1><p>Trang bạn tìm kiếm không tồn tại hoặc đã được thay đổi.</p><a className="clone-button" href="/">Về trang chủ</a></main>;}

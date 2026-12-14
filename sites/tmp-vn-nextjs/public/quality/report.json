@@ -1,0 +1,7 @@
+{
+  "products": 40,
+  "lots": 891,
+  "completeProducts": 6,
+  "partialProducts": 34,
+  "limitation": "Source returned HTTP 429 while fetching older pagination."
+}

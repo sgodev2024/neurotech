@@ -1,0 +1,9 @@
+.env
+local-runtime/
+**/vendor/
+**/node_modules/
+**/.env
+**/integration.sqlite*
+**/storage/logs/*
+**/storage/framework/*
+**/local-runtime/

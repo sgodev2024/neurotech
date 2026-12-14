@@ -1,0 +1,9 @@
+@extends('backend.layouts.master')
+@section('title','Phân quyền')
+@section('content')
+<div class="d-flex align-items-center justify-content-between mb-4"><div><h2>Phân quyền</h2><p class="text-muted mb-0">Tạo nhóm quyền và gán cho nhân sự trong mục Người dùng.</p></div>@if(\App\Services\AdminAccess::allows(auth('admin')->user(),'roles',true))<a class="btn btn-primary" href="{{ route('admin.access-roles.create') }}">Thêm nhóm quyền</a>@endif</div>
+@include('backend.access.messages')<div class="alert alert-info">Quản trị toàn quyền là quyền hệ thống, không bị thay đổi khi chỉnh sửa các nhóm quyền bên dưới.</div>
+<div class="card"><div class="card-body table-responsive"><table class="table align-middle"><thead><tr><th>Nhóm quyền</th><th>Quyền truy cập</th><th>Người dùng</th><th>Thao tác</th></tr></thead><tbody>
+@forelse($roles as $role)<tr><td><strong>{{ $role->name }}</strong><small class="d-block text-muted">{{ $role->description }}</small></td><td>@foreach($modules as $key=>$label)@if(in_array($key.'.manage',$role->permissions??[]))<span class="badge bg-primary mb-1">{{ $label }} · Thao tác</span> @elseif(in_array($key.'.view',$role->permissions??[]))<span class="badge bg-secondary mb-1">{{ $label }} · Xem</span> @endif @endforeach</td><td>{{ $role->users_count }}</td><td>@if(\App\Services\AdminAccess::allows(auth('admin')->user(),'roles',true))<div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="{{ route('admin.access-roles.edit',$role) }}">Sửa</a><form method="post" action="{{ route('admin.access-roles.destroy',$role) }}" onsubmit="return confirm('Xóa nhóm quyền này?')">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger" @disabled($role->users_count>0)>Xóa</button></form></div>@endif</td></tr>@empty<tr><td colspan="4" class="text-center text-muted py-4">Chưa có nhóm quyền. Tạo nhóm quyền để phân công nhân sự quản trị.</td></tr>@endforelse
+</tbody></table></div></div>
+@endsection

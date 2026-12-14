@@ -1,0 +1,22 @@
+{
+  "schemaTables": 54,
+  "backendMigrations": 70,
+  "missingMigrations": [],
+  "insertRowCounts": {
+    "migrations": 70,
+    "banks": 76,
+    "config_payments": 3,
+    "sgo_config": 1,
+    "users": 0,
+    "sgo_products": 0
+  },
+  "insertTables": [
+    "banks",
+    "config_payments",
+    "migrations",
+    "sgo_config"
+  ],
+  "manifestChecksumsMatch": true,
+  "validationChecksumMatches": false,
+  "runtimeImportPerformed": false
+}

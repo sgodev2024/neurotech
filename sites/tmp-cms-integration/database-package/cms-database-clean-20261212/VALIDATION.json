@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "mysql_version": "8.0.46",
+  "schema_tables": 54,
+  "all_table_row_counts_match": true,
+  "migrations_match_backend": 70,
+  "business_tables_empty": true,
+  "users_empty": true,
+  "neutral_config_rows": 1,
+  "disabled_payment_methods": 3,
+  "public_bank_directory_rows": 76,
+  "temporary_verification_database_removed": true,
+  "production_business_data_modified": false,
+  "sql_sha256": "ad4858769debfeab66a2a17214f65247f6280520ccd583c087dfcd7c21455909"
+}

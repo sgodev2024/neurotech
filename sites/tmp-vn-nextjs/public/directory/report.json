@@ -1,0 +1,9 @@
+{
+  "provinces": 63,
+  "districts": 689,
+  "stores": 5385,
+  "syncedAt": "2026-12-05T10:05:17Z",
+  "failedRequests": 320,
+  "cachedDistricts": 372,
+  "limitation": "Source returned HTTP 429. Coverage is partial."
+}
