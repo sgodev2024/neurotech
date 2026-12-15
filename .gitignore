@@ -30,3 +30,6 @@
 /deploy/admin-credentials.json
 /deploy/build.log
 /deploy/build.exit
+
+/deploy/*build.log
+/deploy/*build.exit

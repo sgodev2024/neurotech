@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "Maintenance 503 /",
+    "Maintenance 503 /san-pham/",
+    "Maintenance 503 /tin-tuc/",
+    "Maintenance 503 /gio-hang/",
+    "Maintenance 503 /trang-khong-ton-tai/",
+    "Sales API suspended",
+    "CMS remains accessible",
+    "Reopened 200 /",
+    "Reopened 200 /san-pham/",
+    "Reopened 200 /gio-hang/"
+  ],
+  "restoredMaintenance": true,
+  "indexingUnchanged": true
+}
