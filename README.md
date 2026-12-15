@@ -39,4 +39,4 @@ Kiểm thử checkout đầy đủ trên Docker và nghiệm thu bằng trình d
 
 API tích điểm, nhà thuốc, kiểm nghiệm và đánh giá chưa có trong backend hiện tại; các phần đó còn dùng dữ liệu giao diện đã chụp. Backend chưa hỗ trợ biến thể quy cách; mỗi quy cách cần SKU riêng. Xem [phạm vi tích hợp](sites/tmp-vn-nextjs/docs/CMS-INTEGRATION.md).
 
-Repository này chưa triển khai production. Khi triển khai cần cấu hình domain/HTTPS, secrets, SMTP và thanh toán riêng; hoàn tất kiểm thử checkout trước khi vận hành.
+Đã triển khai production ngày 15/12/2026 tại https://neurotechcare.vn, CMS https://neurotechcare.vn/admin/login. Xem [báo cáo production](deploy/STATUS.md) và [hướng dẫn vận hành](deploy/README.md). Domain/HTTPS và secrets riêng đã cấu hình; catalogue còn trống, SMTP/thanh toán và nghiệm thu checkout đầy đủ cần hoàn tất trước khi nhận đơn thực tế.

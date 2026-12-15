@@ -25,3 +25,8 @@
 **/bootstrap/cache/*.php
 **/public/storage
 **/public/hot
+
+# Production secrets and runtime
+/deploy/admin-credentials.json
+/deploy/build.log
+/deploy/build.exit
