@@ -32,3 +32,7 @@ Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho a
 ## Demo theo frontend đã duyệt
 
 Đã triển khai 38 sản phẩm và 47 bài viết demo từ snapshot. Nhóm sản phẩm và nhóm bài viết tự chuyển độc lập sang dữ liệu xuất bản CMS, không cần build. Demo chỉ hiển thị, không nhận đặt hàng và không ghi DB. Đã kiểm tra HTML trang chủ/catalogue/chi tiết/bài viết bằng phiên admin; phiên đã đăng xuất, file phiên đã xóa. Build exit 0. Xem DEMO-CONTENT.md về quy tắc chuyển nguồn.
+
+## Section tin tức theo bố cục demo
+
+Đã thay grid cũ bằng ba tab chuyên mục, một bài nổi bật ảnh trái/nội dung phải và bốn bài nhỏ phía dưới; mobile xếp lại theo chiều dọc và hai cột. Ảnh, summary và thứ tự demo khôi phục từ section news-v2 trong snapshot trang chủ. Bộ demo hiện 54 bài sau khôi phục các bài ở trang chủ. Giữ nhận diện Neurotech Care. Bài nổi bật trong ảnh tham chiếu mới chưa có trong snapshot cũ. Build exit 0, frontend healthy và smoke test các trang demo đạt.
