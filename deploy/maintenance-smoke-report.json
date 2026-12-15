@@ -8,9 +8,16 @@
     "Maintenance 503 /trang-khong-ton-tai/",
     "Sales API suspended",
     "CMS remains accessible",
+    "Authenticated admin preview 200 /",
+    "Authenticated admin preview 200 /san-pham/",
+    "Authenticated admin preview 200 /tin-tuc/",
+    "Authenticated admin preview 200 /gio-hang/",
+    "Authenticated admin storefront data available",
+    "Forged admin cookies rejected",
     "Reopened 200 /",
     "Reopened 200 /san-pham/",
-    "Reopened 200 /gio-hang/"
+    "Reopened 200 /gio-hang/",
+    "Logged-out admin returns to maintenance"
   ],
   "restoredMaintenance": true,
   "indexingUnchanged": true

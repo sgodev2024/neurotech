@@ -20,3 +20,7 @@ Catalogue và bài viết CMS hiện trống theo database chuẩn. Cần nhập
 Nguyên nhân: frontend Next.js chưa dùng trạng thái bảo trì trong CMS. Đã bổ sung `proxy.ts` kiểm tra `/api/v1/site-status` mỗi request trang công khai, không cache. Khi bật hoặc không đọc được trạng thái CMS, trả trang thông báo 503 với Retry-After và noindex. API giữ phản hồi bảo trì JSON từ Laravel; CMS và tài nguyên tĩnh vẫn truy cập được.
 
 Đã kiểm tra bằng form CMS: bật → 503 ở trang chủ/sản phẩm/tin tức/giỏ hàng/URL không tồn tại; tắt → 200 trở lại; CMS luôn truy cập được. Xác nhận trang chủ 503 và CMS 200 qua Cloudflare. Khôi phục maintenance=true theo trạng thái người dùng trước kiểm thử; không thay quyền lập chỉ mục. Báo cáo: `maintenance-smoke-report.json`.
+
+## Admin xem trước khi bảo trì
+
+Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho admin đang hoạt động xem trước. Server fetch dữ liệu CMS chuyển cookie phiên của request, không cache. Đã kiểm tra admin 200 với dữ liệu CMS, khách/cookie giả 503 và đăng xuất trở lại 503. Bảo trì vẫn bật. Phiên nghiệm thu tạm đã đăng xuất; không đổi mật khẩu tài khoản hiện có.

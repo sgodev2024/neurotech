@@ -33,3 +33,5 @@
 
 /deploy/*build.log
 /deploy/*build.exit
+
+/deploy/admin-preview-test-session.json
