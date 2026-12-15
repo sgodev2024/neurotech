@@ -28,3 +28,7 @@ Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho a
 ## Nhận diện Neurotech Care
 
 Đã áp dụng bảng màu navy #0B263D, đỏ #D9272E, nền trắng/xám; font Arial/Helvetica Neue hỗ trợ tiếng Việt. Header, footer, hero trang chủ, metadata/favicon, trang bảo trì và logo CMS dùng nhận diện mới. Bộ logo raster được xuất từ JPG người dùng cung cấp, giữ nguyên chữ và tỷ lệ, nền trắng. Xem public/brand/README.md trong frontend. Build cuối exit 0 và ba service healthy; logo-480.png HTTP 200. Chưa nghiệm thu trực quan toàn bộ trang responsive.
+
+## Demo theo frontend đã duyệt
+
+Đã triển khai 38 sản phẩm và 47 bài viết demo từ snapshot. Nhóm sản phẩm và nhóm bài viết tự chuyển độc lập sang dữ liệu xuất bản CMS, không cần build. Demo chỉ hiển thị, không nhận đặt hàng và không ghi DB. Đã kiểm tra HTML trang chủ/catalogue/chi tiết/bài viết bằng phiên admin; phiên đã đăng xuất, file phiên đã xóa. Build exit 0. Xem DEMO-CONTENT.md về quy tắc chuyển nguồn.

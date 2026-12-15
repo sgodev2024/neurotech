@@ -1,5 +1,7 @@
 import 'server-only';
 import {cache} from 'react';
+import demo from '../data/demo-storefront.json';
+import {withDemoSections} from './demo-storefront.mjs';
 import {headers} from 'next/headers';
 import {backendOrigin,mapProduct,mediaUrl} from './cms-contract.mjs';
 export type CmsContent={id:string;type:string;slug:string;title:string;body:string;bodyHtml?:string;summary?:string;image?:string};
@@ -7,6 +9,6 @@ export type CmsData={enabled:boolean;products:ReturnType<typeof mapProduct>[];ca
 export function configured(){return Boolean(process.env.CMS_BACKEND_URL);}
 export const cmsData=cache(async function():Promise<CmsData>{
  if(!configured())return {enabled:false,products:[],categories:[],content:[]};
- try{const origin=backendOrigin(process.env.CMS_BACKEND_URL)!;const response=await fetch(origin+'/api/v1/storefront',{cache:'no-store',headers:{Accept:'application/json',Cookie:(await headers()).get('cookie')||''},signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('CMS HTTP '+response.status);const {data}=await response.json();if(!Array.isArray(data?.products)||!Array.isArray(data?.content))throw Error('Invalid CMS contract');return {enabled:true,products:data.products.map(p=>mapProduct(p,process.env.CMS_MEDIA_URL||origin)),categories:data.categories||[],content:data.content.map(c=>({...c,image:c.image?mediaUrl(c.image,process.env.CMS_MEDIA_URL||origin):undefined}))};}
+ try{const origin=backendOrigin(process.env.CMS_BACKEND_URL)!;const response=await fetch(origin+'/api/v1/storefront',{cache:'no-store',headers:{Accept:'application/json',Cookie:(await headers()).get('cookie')||''},signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error('CMS HTTP '+response.status);const {data}=await response.json();if(!Array.isArray(data?.products)||!Array.isArray(data?.content))throw Error('Invalid CMS contract');return withDemoSections({enabled:true,products:data.products.map(p=>mapProduct(p,process.env.CMS_MEDIA_URL||origin)),categories:data.categories||[],content:data.content.map(c=>({...c,image:c.image?mediaUrl(c.image,process.env.CMS_MEDIA_URL||origin):undefined}))},demo);}
  catch(error){console.error('CMS storefront unavailable:',error instanceof Error?error.message:'unknown');return {enabled:true,products:[],categories:[],content:[],error:'Không kết nối được CMS. Vui lòng thử lại sau.'};}
 });
