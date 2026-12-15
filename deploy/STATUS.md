@@ -24,3 +24,7 @@ Nguyên nhân: frontend Next.js chưa dùng trạng thái bảo trì trong CMS. 
 ## Admin xem trước khi bảo trì
 
 Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho admin đang hoạt động xem trước. Server fetch dữ liệu CMS chuyển cookie phiên của request, không cache. Đã kiểm tra admin 200 với dữ liệu CMS, khách/cookie giả 503 và đăng xuất trở lại 503. Bảo trì vẫn bật. Phiên nghiệm thu tạm đã đăng xuất; không đổi mật khẩu tài khoản hiện có.
+
+## Nhận diện Neurotech Care
+
+Đã áp dụng bảng màu navy #0B263D, đỏ #D9272E, nền trắng/xám; font Arial/Helvetica Neue hỗ trợ tiếng Việt. Header, footer, hero trang chủ, metadata/favicon, trang bảo trì và logo CMS dùng nhận diện mới. Bộ logo raster được xuất từ JPG người dùng cung cấp, giữ nguyên chữ và tỷ lệ, nền trắng. Xem public/brand/README.md trong frontend. Build cuối exit 0 và ba service healthy; logo-480.png HTTP 200. Chưa nghiệm thu trực quan toàn bộ trang responsive.

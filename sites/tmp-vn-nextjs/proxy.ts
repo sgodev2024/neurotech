@@ -1,7 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {backendOrigin} from './lib/cms-contract.mjs';
 
-const maintenanceHtml=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website đang bảo trì | Neurotech Care</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f0f7f5;color:#173c35;font:18px/1.6 system-ui,sans-serif}main{max-width:600px;padding:48px 24px;text-align:center}h1{font-size:clamp(28px,6vw,42px);line-height:1.2}p{color:#48655f}a{display:inline-block;background:#176d55;color:white;padding:12px 24px;border-radius:8px;text-decoration:none}small{display:block;margin-top:28px}</style></head><body><main><div aria-hidden="true" style="font-size:56px">⚙</div><h1>Website đang bảo trì</h1><p>Chúng tôi đang cập nhật hệ thống để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút.</p><a href="">Thử lại</a><small>Neurotech Care</small></main></body></html>`;
+const maintenanceHtml=`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Website đang bảo trì | Neurotech Care</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f5f8;color:#0b263d;font:18px/1.6 Arial,sans-serif}main{max-width:600px;padding:48px 24px;text-align:center}h1{font-size:clamp(28px,6vw,42px);line-height:1.2}p{color:#586878}a{display:inline-block;background:#d9272e;color:white;padding:12px 24px;border-radius:8px;text-decoration:none}small{display:block;margin-top:28px}</style></head><body><main><img src="/brand/logo-480.png" alt="Neurotech Care" width="240" style="max-width:70%;height:auto"><h1>Website đang bảo trì</h1><p>Chúng tôi đang cập nhật hệ thống để phục vụ bạn tốt hơn. Vui lòng quay lại sau ít phút.</p><a href="">Thử lại</a><small>Neurotech Care</small></main></body></html>`;
 
 export async function proxy(request:NextRequest){
  const origin=backendOrigin(process.env.CMS_BACKEND_URL);
@@ -23,4 +23,4 @@ export async function proxy(request:NextRequest){
 }
 
 // APIs retain Laravel's JSON maintenance response; CMS and static assets remain accessible.
-export const config={matcher:['/((?!api/|_next/|assets/|directory/|quality/|admin(?:/|$)|auth/|backend/|build/|storage/|upload(?:/|$)|filemanager-browse(?:/|$)|favicon.ico|cms-logo.svg).*)']};
+export const config={matcher:['/((?!api/|_next/|brand/|assets/|directory/|quality/|admin(?:/|$)|auth/|backend/|build/|storage/|upload(?:/|$)|filemanager-browse(?:/|$)|favicon.ico|cms-logo.svg).*)']};
