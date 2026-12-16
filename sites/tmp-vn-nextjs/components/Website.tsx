@@ -8,6 +8,7 @@ import Pharmacies from './Pharmacies';
 import Quality from './Quality';
 import LiveCommerce from './LiveCommerce';
 import HomeVideos from './HomeVideos';
+import HomeCarousels from './HomeCarousels';
 import {SourceNews,SourceProducts} from './SourceHomeSlots';
 import type {CmsData} from '../lib/cms';
 import {cmsRequest} from '../lib/cms-client';
@@ -61,6 +62,8 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(page.path!=='/'&&c.includes('header-v2'))return <Header page={page} logo={logo} categories={cms?.enabled?cms.categories:undefined} count={cms?.enabled?liveCount:cart.reduce((n,x)=>n+x.qty,0)}/>;
   if(['script','noscript'].includes(node.name))return <></>;
   if(c.includes('section-videos-v2'))return <HomeVideos/>;
+  if(c.includes('home-banners-v2'))return <HomeCarousels kind="categories"/>;
+  if(c.includes('section-home-brands-v2'))return <HomeCarousels kind="brands"/>;
   if(page.path==='/'&&c.includes('news-v2')&&cms?.content.some(x=>x.type==='article'&&!x.id.startsWith('demo-')))return <SourceNews articles={cms.content.filter(x=>x.type==='article')}/>;
   if(page.path==='/'&&c.includes('featured-products')&&cms?.products.some(x=>x.sellMode!=='DEMO'))return <SourceProducts products={cms.products}/>;
   if(page.path!=='/'&&(node.name==='footer'||c.includes('footer-v2')))return <footer className="nt-footer"><div><img src="/brand/logo-480.png" alt="Neurotech Care" width="240" height="153"/><p>JAPAN PREMIUM FOR A BETTER LIFE</p></div><nav aria-label="Thông tin Neurotech Care"><Link href="/gioi-thieu">Về Neurotech Care</Link><Link href="/san-pham">Sản phẩm</Link><Link href="/tin-tuc">Tin tức</Link><Link href="/lien-he">Liên hệ</Link></nav><p>© {new Date().getFullYear()} Neurotech Care</p></footer>;

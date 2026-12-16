@@ -42,3 +42,7 @@ Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho a
 Trang chủ dùng lại HTML/CSS nguồn hiện tại thay component tổng hợp. Khi CMS có dữ liệu xuất bản, gắn tin tức/sản phẩm vào slot theo class nguồn. Logo/màu Neurotech Care được giữ; các thông tin pháp lý doanh nghiệp mẫu không được nhận làm thông tin Neurotech.
 
 Khối video dùng component HomeVideos: danh sách 8 video có chiều cao theo khối bên trái qua ResizeObserver, cuộn riêng; mobile giới hạn 280px. Chọn mục đổi poster/tiêu đề; nhấn phát mở iframe YouTube trong khung 16:9. Chặn sự kiện nổi bọt tránh mở thêm modal cũ. Build/test/TypeScript đạt, container healthy; HTML production đã kiểm tra đủ 8 video và cấu trúc trang chủ nguồn. Công cụ UI không hoạt động nên chưa xác minh playback/responsive bằng trình duyệt thực tế.
+
+## Slider danh mục và thương hiệu — 16/12/2026
+
+Thay HTML slider phụ thuộc Slick chưa khởi tạo bằng HomeCarousels: danh mục hiển thị một banner trong viewport overflow hidden, chuyển bằng nút/dot; thương hiệu là hàng ngang 4 logo desktop, 2 mobile, cuộn riêng. Loại hai mục logo lặp do nguồn dùng cho carousel vô hạn. Đã kiểm tra asset đủ 6 banner/4 logo, build/TypeScript đạt, HTML production có slider mới và bỏ stack cũ; frontend healthy. Chưa kiểm tra trực quan bằng công cụ trình duyệt.
