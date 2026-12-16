@@ -60,3 +60,7 @@ Nền trung tính #F5F7FA, card trắng viền nhẹ bo 14px, ảnh vuông đồ
 ## Nâng cấp cụm tin tức và video
 
 Tin tức dùng NewsSection thống nhất cho demo/CMS: heading phân cấp, tab navy, bài nổi bật trong card ảnh trái/copy phải, bốn card phụ ảnh trên, nhãn chuyên mục và link đọc tiếp. Video đồng bộ viền/bo góc/spacing, trạng thái chọn có nền riêng, danh sách cuộn giữ chiều cao giới hạn. Mobile tin nổi bật xếp dọc, bài phụ hai cột và video một cột. Build/TypeScript đạt; HTML production xác nhận 1 bài nổi bật, 4 bài phụ, tab và 8 video; container healthy. Chưa nghiệm thu trực quan bằng trình duyệt.
+
+## Trang danh mục sản phẩm mới
+
+ProductCatalogue thay layout danh mục cũ ở /san-pham, /danh-muc/* và /tim-kiem: breadcrumb/heading riêng, sidebar danh mục với số lượng, tìm tên/SKU không dấu, sắp xếp giá/tên, 12 sản phẩm/trang, reset trang khi thay filter, trạng thái rỗng. Card đồng bộ trang chủ; desktop ba cột cạnh sidebar, mobile hai cột và danh mục thu gọn. Giữ nguồn demo/CMS và liên kết chi tiết. Build/TypeScript đạt, HTML production xác nhận 12 card, toolbar/phân trang và danh mục con hoạt động; frontend healthy. Chưa kiểm tra thao tác trực quan bằng trình duyệt.

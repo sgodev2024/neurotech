@@ -3,6 +3,7 @@ import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
 import NewsSection from './NewsSection';
 import HomeSections from './HomeSections';
+import ProductCatalogue from './ProductCatalogue';
 import parse,{Element,domToReact,type DOMNode,type HTMLReactParserOptions,attributesToProps} from 'html-react-parser';
 import type {Product} from '../lib/content';
 import type {CmsContent,CmsData} from '../lib/cms';
@@ -29,11 +30,7 @@ export default function LiveCommerce({route,cms,onCartChange,homeHero}:{route:st
  if(route==='/tin-tuc'||route.startsWith('/tin-tuc/')){const items=cms.content.filter(c=>c.type==='article');return <main className="clone-workflow"><h1>Tin tức</h1><div className="clone-product-grid">{items.map(c=><article className="clone-product-card" key={c.id}><Link href={'/tin-tuc/'+c.slug}>{c.image&&<img src={c.image} alt={c.title}/>}<h2>{c.title}</h2></Link><p>{c.summary}</p></article>)}</div>{!items.length&&<p>CMS chưa có bài viết được xuất bản.</p>}</main>;}
  if(route==='/')return <main><HomeSections section="hero"/><div className="container cms-home"><NewsSection articles={cms.content.filter(c=>c.type==='article')}/><HomeSections section="videos"/><section><h2 className="title-global-v2">Sản phẩm nổi bật</h2><Cards products={cms.products.slice(0,8)}/><p className="cms-home-more"><Link className="clone-button secondary" href="/san-pham">Xem tất cả sản phẩm</Link></p></section><HomeSections section="banners"/><HomeSections section="brands"/></div></main>;
  if(!['/','/san-pham','/tim-kiem'].includes(route)&&!route.startsWith('/danh-muc/'))return <main className="clone-workflow"><h1>Nội dung chưa được xuất bản</h1><p>Trang này chưa có nội dung tương ứng trong CMS.</p><Link href="/">Về trang chủ</Link></main>;
- const category=route.startsWith('/danh-muc/')?route.split('/')[2]:'';
- const categorySlugs=new Set(category?[category]:[]);const selectedCategory=cms.categories.find(c=>c.slug===category);const categoryIds=new Set(selectedCategory?.id?[selectedCategory.id]:[]);let changed=true;while(changed){changed=false;for(const c of cms.categories){if(c.parentId&&categoryIds.has(c.parentId)&&!categorySlugs.has(c.slug)){categorySlugs.add(c.slug);if(c.id)categoryIds.add(c.id);changed=true;}}}
- let items=cms.products.filter(p=>(!category||categorySlugs.has(p.categorySlug||''))&&normalize(p.name).includes(normalize(keyword)));
- if(sort)items=[...items].sort((a,b)=>sort==='asc'?a.price-b.price:b.price-a.price);
- return <>{route==='/'&&homeHero&&<SafeContent html={homeHero}/>}<main className="clone-workflow"><h1>{route==='/'?'Sản phẩm Neurotech Care':cms.categories.find(c=>c.slug===category)?.name||'Sản phẩm'}</h1>{route==='/'&&<p>Tiên phong khoa học, chăm sóc trọn đời.</p>}<div className="clone-catalog-layout"><aside><Link href="/san-pham">Tất cả sản phẩm</Link>{cms.categories.map(c=><Link key={c.slug} href={'/danh-muc/'+c.slug}>{c.name}</Link>)}</aside><section><div className="clone-filters"><input aria-label="Tìm sản phẩm CMS" placeholder="Tìm sản phẩm…" value={keyword} onChange={e=>{setKeyword(e.target.value);setPage(1);}}/><select aria-label="Sắp xếp" value={sort} onChange={e=>setSort(e.target.value)}><option value="">Mặc định</option><option value="asc">Giá tăng dần</option><option value="desc">Giá giảm dần</option></select></div><p>{items.length} sản phẩm</p><Cards products={items.slice((page-1)*12,page*12)}/>{!items.length&&<p>Chưa có sản phẩm phù hợp được xuất bản trong CMS.</p>}<div className="clone-pagination">{Array.from({length:Math.ceil(items.length/12)},(_,i)=><button key={i} onClick={()=>setPage(i+1)}>{i+1}</button>)}</div></section></div></main></>;
+ return <ProductCatalogue cms={cms} route={route}/>;
 }
 function LiveCart({products,checkout,onCartChange}:{products:Product[];checkout:boolean;onCartChange:(n:number)=>void}){
  const [lines,setLines]=useState<Line[]>([]),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(''),[preview,setPreview]=useState<Total|null>(null),[payment,setPayment]=useState('COD');const key=useRef('');
