@@ -88,3 +88,9 @@ Thẻ catalogue có nút Xem chi tiết và Đặt mua. ProductPurchase gọi AP
 ## Trang chi tiết sản phẩm
 
 ProductDetail.tsx/CSS Modules thay phần chi tiết tối giản cho mọi SKU. Có breadcrumb, gallery/thumbnails/phóng to, giá và quy cách demo, trạng thái demo/CMS, số lượng, thêm giỏ bằng API CMS với quantity, thông báo và link giỏ; mô tả/thông số có sẵn và 4 sản phẩm liên quan ưu tiên cùng danh mục. Không tạo thông tin công dụng hoặc chứng nhận mới. Demo chặn mua; CMS dùng giá/tồn thực tế, chưa hỗ trợ variants CMS. Responsive một cột mobile. Build/TypeScript đạt, HTML Khương Thảo Đan Gold xác nhận gallery/2 quy cách/quantity/purchase/related, frontend healthy. Chưa kiểm thử trực quan và click bằng trình duyệt.
+
+## Trang tin tức và chi tiết bài viết
+
+NewsPages.tsx và CSS Modules mới cho /tin-tuc và /tin-tuc/{slug}: bài nổi bật, lọc 3 nhóm, tìm không dấu, phân trang 9 bài; trang đọc gồm ảnh cover, chuyên mục, tiêu đề, chia sẻ clipboard, nội dung đã sanitize và 3 bài liên quan. 47 body demo được tách khỏi .post-detail wrapper cũ để bỏ sidebar/heading trùng. CMS vẫn ưu tiên và nội dung được render qua danh sách tag/attribute giới hạn.
+
+Build exit0 và frontend healthy. Kiểm tra HTTP/HTML trang listing và bài hoi-thao-tap-huan-co-van-hoc-duong-mo-hinh-tien-phong-cham-soc-suc-khoe-tinh-than-hoc-sinh đạt: header chung, search/phân trang, detail một H1, link chia sẻ và bài liên quan. Phiên admin tạm đã đăng xuất/xóa. Chưa nghiệm thu trực quan/click trên trình duyệt.

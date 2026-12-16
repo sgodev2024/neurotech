@@ -5,6 +5,7 @@ import NewsSection from './NewsSection';
 import HomeSections from './HomeSections';
 import ProductCatalogue from './ProductCatalogue';
 import ProductDetail from './ProductDetail';
+import {NewsListing,NewsDetail} from './news/NewsPages';
 import parse,{Element,domToReact,type DOMNode,type HTMLReactParserOptions,attributesToProps} from 'html-react-parser';
 import type {Product} from '../lib/content';
 import type {CmsContent,CmsData} from '../lib/cms';
@@ -27,8 +28,9 @@ export default function LiveCommerce({route,cms,onCartChange,homeHero}:{route:st
  if(route==='/gio-hang'||route==='/thanh-toan')return <LiveCart products={cms.products} checkout={route==='/thanh-toan'} onCartChange={onCartChange}/>;
  if(route==='/dat-hang-thanh-cong')return <OrderResult/>;
  if(product)return <ProductDetail product={product} products={cms.products} onCartChange={onCartChange}/>;
+ if(article?.type==='article'&&route.startsWith('/tin-tuc/'))return <NewsDetail article={article} articles={cms.content.filter(c=>c.type==='article')}/>;
  if(article&&route!=='/'&&route!=='/tin-tuc')return <main className="clone-workflow"><p className="clone-breadcrumb"><Link href="/">Trang chủ</Link> / {article.title}</p><h1>{article.title}</h1>{article.image&&/^(https?:\/\/|\/assets\/)/.test(article.image)&&<img src={article.image} alt={article.title}/>}<SafeContent html={article.bodyHtml||article.body||''}/></main>;
- if(route==='/tin-tuc'||route.startsWith('/tin-tuc/')){const items=cms.content.filter(c=>c.type==='article');return <main className="clone-workflow"><h1>Tin tức</h1><div className="clone-product-grid">{items.map(c=><article className="clone-product-card" key={c.id}><Link href={'/tin-tuc/'+c.slug}>{c.image&&<img src={c.image} alt={c.title}/>}<h2>{c.title}</h2></Link><p>{c.summary}</p></article>)}</div>{!items.length&&<p>CMS chưa có bài viết được xuất bản.</p>}</main>;}
+ if(route==='/tin-tuc'||route.startsWith('/tin-tuc/'))return <NewsListing articles={cms.content.filter(c=>c.type==='article')}/>;
  if(route==='/')return <main><HomeSections section="hero"/><div className="container cms-home"><NewsSection articles={cms.content.filter(c=>c.type==='article')}/><HomeSections section="videos"/><section><h2 className="title-global-v2">Sản phẩm nổi bật</h2><Cards products={cms.products.slice(0,8)}/><p className="cms-home-more"><Link className="clone-button secondary" href="/san-pham">Xem tất cả sản phẩm</Link></p></section><HomeSections section="banners"/><HomeSections section="brands"/></div></main>;
  if(!['/','/san-pham','/tim-kiem'].includes(route)&&!route.startsWith('/danh-muc/'))return <main className="clone-workflow"><h1>Nội dung chưa được xuất bản</h1><p>Trang này chưa có nội dung tương ứng trong CMS.</p><Link href="/">Về trang chủ</Link></main>;
  return <ProductCatalogue cms={cms} route={route} onCartChange={onCartChange}/>;
