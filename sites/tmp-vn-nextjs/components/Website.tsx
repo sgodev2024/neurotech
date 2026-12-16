@@ -7,6 +7,8 @@ import {money,quantity,addItem,totals,validPhone} from '../lib/cart.mjs';
 import Pharmacies from './Pharmacies';
 import Quality from './Quality';
 import LiveCommerce from './LiveCommerce';
+import HomeVideos from './HomeVideos';
+import {SourceNews,SourceProducts} from './SourceHomeSlots';
 import type {CmsData} from '../lib/cms';
 import {cmsRequest} from '../lib/cms-client';
 
@@ -56,14 +58,17 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
  useEffect(()=>{if(!modal)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setModal(null);};document.addEventListener('keydown',close);const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.removeEventListener('keydown',close);document.body.style.overflow=previous;};},[modal]);
  const add=()=>{const p=page.product;if(!p)return;const price=variant?.price||p.price;if(!price){setToast('Sản phẩm này cần liên hệ tư vấn giá.');return;}setCart(addItem(cart,{id:p.path+'#'+(variant?.id||'default'),path:p.path,name:p.name,image:p.images[0],variant:variant?.name||'Quy cách tiêu chuẩn',price,qty}));setToast('Đã thêm sản phẩm vào giỏ hàng.');};
  const options:HTMLReactParserOptions={replace(node){if(!(node instanceof Element))return;const a=node.attribs,c=(a.class||'').split(' ');
-  if(c.includes('header-v2'))return <Header page={page} logo={logo} categories={cms?.enabled?cms.categories:undefined} count={cms?.enabled?liveCount:cart.reduce((n,x)=>n+x.qty,0)}/>;
+  if(page.path!=='/'&&c.includes('header-v2'))return <Header page={page} logo={logo} categories={cms?.enabled?cms.categories:undefined} count={cms?.enabled?liveCount:cart.reduce((n,x)=>n+x.qty,0)}/>;
   if(['script','noscript'].includes(node.name))return <></>;
-  if(node.name==='footer'||c.includes('footer-v2'))return <footer className="nt-footer"><div><img src="/brand/logo-480.png" alt="Neurotech Care" width="240" height="153"/><p>JAPAN PREMIUM FOR A BETTER LIFE</p></div><nav aria-label="Thông tin Neurotech Care"><Link href="/gioi-thieu">Về Neurotech Care</Link><Link href="/san-pham">Sản phẩm</Link><Link href="/tin-tuc">Tin tức</Link><Link href="/lien-he">Liên hệ</Link></nav><p>© {new Date().getFullYear()} Neurotech Care</p></footer>;
+  if(c.includes('section-videos-v2'))return <HomeVideos/>;
+  if(page.path==='/'&&c.includes('news-v2')&&cms?.content.some(x=>x.type==='article'&&!x.id.startsWith('demo-')))return <SourceNews articles={cms.content.filter(x=>x.type==='article')}/>;
+  if(page.path==='/'&&c.includes('featured-products')&&cms?.products.some(x=>x.sellMode!=='DEMO'))return <SourceProducts products={cms.products}/>;
+  if(page.path!=='/'&&(node.name==='footer'||c.includes('footer-v2')))return <footer className="nt-footer"><div><img src="/brand/logo-480.png" alt="Neurotech Care" width="240" height="153"/><p>JAPAN PREMIUM FOR A BETTER LIFE</p></div><nav aria-label="Thông tin Neurotech Care"><Link href="/gioi-thieu">Về Neurotech Care</Link><Link href="/san-pham">Sản phẩm</Link><Link href="/tin-tuc">Tin tức</Link><Link href="/lien-he">Liên hệ</Link></nav><p>© {new Date().getFullYear()} Neurotech Care</p></footer>;
 
   if(c.includes('product-where-to-buy__finder'))return <Pharmacies compact products={products} product={page.product?.path}/>;
   if(a.id==='phieu-kiem-nghiem')return <Quality show={(title,images)=>setModal({title,images})}/>;
   if(node.name==='main'){
-   if(cms?.enabled&&!['/nha-thuoc','/dam-bao-chat-luong','/tich-diem','/tat-ca-trang'].includes(page.path))return <LiveCommerce  route={page.path} cms={cms} onCartChange={setLiveCount}/>;
+   if(cms?.enabled&&page.path!=='/'&&!['/nha-thuoc','/dam-bao-chat-luong','/tich-diem','/tat-ca-trang'].includes(page.path))return <LiveCommerce  route={page.path} cms={cms} onCartChange={setLiveCount}/>;
    if(page.path==='/nha-thuoc')return <Pharmacies products={products}/>;
    if(page.path==='/gio-hang'||page.path==='/thanh-toan')return ready?<Cart cart={cart} setCart={setCart} checkout={page.path==='/thanh-toan'}/>:<main className="clone-workflow">Đang tải giỏ hàng…</main>;
    if(page.path==='/dat-hang-thanh-cong')return <Success/>;
@@ -79,6 +84,9 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
  }};
 
  function onClick(e:React.MouseEvent<HTMLDivElement>){const t=e.target as HTMLElement;
+  if(t.closest('.header-v2-mb__actions--item--bar'))document.querySelector('.header-v2-mb-menu')?.classList.toggle('source-menu-open');
+  const submenu=t.closest('.has-sub-menu__icon');if(submenu)submenu.parentElement?.classList.toggle('source-submenu-open');
+  if(t.closest('.header-v2-mb__actions--item--search'))document.querySelector('.header-v2-mb')?.classList.toggle('source-search-open');
   const tab=t.closest<HTMLElement>('[data-target]');if(tab&&tab.dataset.target?.startsWith('#')){const target=document.querySelector(tab.dataset.target);if(target){tab.parentElement?.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));tab.classList.add('active');target.parentElement?.querySelectorAll(':scope > .active').forEach(x=>x.classList.remove('active'));target.classList.add('active');}}
   const tablink=t.closest<HTMLElement>('[data-tab-title]');if(tablink){const id=tablink.dataset.tabTitle;document.querySelectorAll('.tablinks').forEach(x=>x.classList.toggle('active',x===tablink));document.querySelectorAll<HTMLElement>('.tabcontent').forEach(x=>{const active=x.id===id||x.dataset.tabContent===id;x.classList.toggle('active',active);x.style.display=active?'block':'none';});}
   const pub=t.closest<HTMLElement>('[data-images]');if(pub){try{setModal({title:pub.dataset.product||'Tài liệu sản phẩm',images:JSON.parse(pub.dataset.images||'[]')});}catch{}}
@@ -95,6 +103,6 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(page.path==='/nha-thuoc'){setToast('Dữ liệu tồn kho nhà thuốc cần kết nối API phân phối. Vui lòng liên hệ 1800 1032 để được hỗ trợ.');return;}
   setToast('Đã kiểm tra biểu mẫu. Chức năng này cần kết nối dịch vụ xử lý.');
  }
- return <><div className="clone-site" onClick={onClick} onSubmit={onSubmit}>{parse(page.html,options)}</div>{toast&&<div className="clone-toast" role="status"><span>{toast}</span>{toast.startsWith('Đã thêm')&&<Link href="/gio-hang">Xem giỏ hàng</Link>}<button aria-label="Đóng thông báo" onClick={()=>setToast('')}>×</button></div>}{modal&&<div className="clone-modal-backdrop" onClick={()=>setModal(null)}><section className="clone-modal" role="dialog" aria-modal="true" aria-label={modal.title} onClick={e=>e.stopPropagation()}><button className="clone-modal-close" aria-label="Đóng" autoFocus onClick={()=>setModal(null)}>×</button><h2>{modal.title}</h2>{modal.images?.map(src=><img key={src} src={src} alt={modal.title}/>)}{modal.video&&(modal.video.startsWith('https://www.youtube.com/embed/')?<iframe className="clone-video" src={modal.video+'?autoplay=1'} title={modal.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<a className="clone-button" href={modal.video} target="_blank" rel="noreferrer">Xem video trên YouTube</a>)}</section></div>}<footer className="clone-credit"><Link href="/tat-ca-trang">Danh sách trang</Link><span>Neurotech Care</span></footer></>;
+ return <><div className={page.path==='/'?'clone-site source-home':'clone-site'} onClick={onClick} onSubmit={onSubmit}>{parse(page.html,options)}</div>{toast&&<div className="clone-toast" role="status"><span>{toast}</span>{toast.startsWith('Đã thêm')&&<Link href="/gio-hang">Xem giỏ hàng</Link>}<button aria-label="Đóng thông báo" onClick={()=>setToast('')}>×</button></div>}{modal&&<div className="clone-modal-backdrop" onClick={()=>setModal(null)}><section className="clone-modal" role="dialog" aria-modal="true" aria-label={modal.title} onClick={e=>e.stopPropagation()}><button className="clone-modal-close" aria-label="Đóng" autoFocus onClick={()=>setModal(null)}>×</button><h2>{modal.title}</h2>{modal.images?.map(src=><img key={src} src={src} alt={modal.title}/>)}{modal.video&&(modal.video.startsWith('https://www.youtube.com/embed/')?<iframe className="clone-video" src={modal.video+'?autoplay=1'} title={modal.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<a className="clone-button" href={modal.video} target="_blank" rel="noreferrer">Xem video trên YouTube</a>)}</section></div>}<footer className="clone-credit"><Link href="/tat-ca-trang">Danh sách trang</Link><span>Neurotech Care</span></footer></>;
 }
 function safeAttributes(a:Record<string,string>):Record<string,string>{const out:Record<string,string>={};for(const [key,value] of Object.entries(a)){if(key==='class')out.className=value;else if(['id','title','target','rel','role','tabIndex'].includes(key)||key.startsWith('aria-')||key.startsWith('data-'))out[key]=value;}return out;}

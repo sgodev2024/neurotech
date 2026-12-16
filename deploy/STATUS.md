@@ -36,3 +36,9 @@ Frontend xác thực phiên qua Laravel `/admin/maintenance-access`, chỉ cho a
 ## Section tin tức theo bố cục demo
 
 Đã thay grid cũ bằng ba tab chuyên mục, một bài nổi bật ảnh trái/nội dung phải và bốn bài nhỏ phía dưới; mobile xếp lại theo chiều dọc và hai cột. Ảnh, summary và thứ tự demo khôi phục từ section news-v2 trong snapshot trang chủ. Bộ demo hiện 54 bài sau khôi phục các bài ở trang chủ. Giữ nhận diện Neurotech Care. Bài nổi bật trong ảnh tham chiếu mới chưa có trong snapshot cũ. Build exit 0, frontend healthy và smoke test các trang demo đạt.
+
+## Khôi phục trang chủ và sửa khối video — 16/12/2026
+
+Trang chủ dùng lại HTML/CSS nguồn hiện tại thay component tổng hợp. Khi CMS có dữ liệu xuất bản, gắn tin tức/sản phẩm vào slot theo class nguồn. Logo/màu Neurotech Care được giữ; các thông tin pháp lý doanh nghiệp mẫu không được nhận làm thông tin Neurotech.
+
+Khối video dùng component HomeVideos: danh sách 8 video có chiều cao theo khối bên trái qua ResizeObserver, cuộn riêng; mobile giới hạn 280px. Chọn mục đổi poster/tiêu đề; nhấn phát mở iframe YouTube trong khung 16:9. Chặn sự kiện nổi bọt tránh mở thêm modal cũ. Build/test/TypeScript đạt, container healthy; HTML production đã kiểm tra đủ 8 video và cấu trúc trang chủ nguồn. Công cụ UI không hoạt động nên chưa xác minh playback/responsive bằng trình duyệt thực tế.

@@ -1,0 +1,10 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import videos from '../data/home-videos.json';
+export default function HomeVideos(){
+ const [selected,setSelected]=useState(0),[playing,setPlaying]=useState(false),[height,setHeight]=useState(430);
+ const left=useRef<HTMLDivElement>(null);const video=videos[selected];
+ useEffect(()=>{if(!left.current)return;const observer=new ResizeObserver(([entry])=>setHeight(Math.ceil(entry.contentRect.height)));observer.observe(left.current);return()=>observer.disconnect();},[]);
+ if(!video)return null;
+ return <section className="section-videos-v2 nt-video-section" aria-labelledby="home-video-title" onClick={e=>e.stopPropagation()}><h2 id="home-video-title" className="section-videos-v2__title">Video</h2><div className="nt-video-layout"><div className="nt-video-feature" ref={left}><div className="nt-video-player">{playing?<iframe key={video.url} src={video.url+'?autoplay=1&rel=0'} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen/>:<button className="nt-video-cover" onClick={()=>setPlaying(true)} aria-label={'Phát video '+video.title}><img src={video.image} alt={video.title}/><span className="nt-video-play" aria-hidden="true">▶</span></button>}</div><h3>{video.title}</h3></div><div className="nt-video-list" style={{'--video-list-height':height+'px'} as React.CSSProperties} role="list" aria-label="Danh sách video">{videos.map((item,i)=><div role="listitem" key={item.url}><button className={'nt-video-item'+(selected===i?' is-selected':'')} aria-pressed={selected===i} onClick={()=>{setSelected(i);setPlaying(false);}}><img src={item.image} alt="" loading="lazy"/><span>{item.title}</span></button></div>)}</div></div></section>;
+}
