@@ -1,10 +1,10 @@
 <div class="sidebar" data-background-color="dark">
     <div class="sidebar-logo">
         <!-- Logo Header -->
-        <div class="logo-header" data-background-color="white">
-            <a target="_blank" style="width: 90%;" href="https://sgomedia.vn/" class="logo">
-                <img src="{{ asset('cms-logo.svg') }}" alt="navbar brand"
-                    class="navbar-brand img-fluid" />
+        <div class="logo-header nc-cms-logo-header" data-background-color="white">
+            <a href="{{ route('admin.access-home') }}" class="logo nc-cms-logo" aria-label="Neurotech Care — Quản trị">
+                <img src="{{ asset('cms-logo.svg') }}" alt="Neurotech Care"
+                    class="navbar-brand" width="150" height="54" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">

@@ -70,3 +70,9 @@ ProductCatalogue thay layout danh mục cũ ở /san-pham, /danh-muc/* và /tim-
 Thay menu snapshot/trang con bằng components/navigation/SiteHeader.tsx và SiteHeader.module.css. Website render một header dùng chung trước nội dung đã parse; bỏ HTML header cũ. Dùng next/link, active route theo trang và danh mục con, dropdown giới thiệu/sản phẩm lấy category CMS, icon tìm kiếm/cart, form tìm kiếm, badge số lượng cart, menu mobile. Có aria-expanded/controls, skip link, Escape/click outside. Bỏ các link mạng xã hội đơn vị mẫu khỏi header.
 
 Build/TypeScript đạt, production HTML kiểm tra 10 loại trang (home/catalogue/category/product/news/article/cart/quality/pharmacy/points) chỉ một header mới và không còn header cũ; frontend healthy. Chưa nghiệm thu trực quan và thao tác trình duyệt thực tế.
+
+## Điều chỉnh khung trang và sidebar catalogue
+
+Khung chính tăng từ 1230px lên 1320px gồm gutter 32px mỗi bên; chiều rộng sử dụng tối đa 1256px. Đồng bộ catalogue/footer và section trang chủ; header riêng hiện 1290px. Sidebar desktop từ 235px lên 280px (250px dưới 1100px), sticky top24, max-height viewport-48px và cuộn riêng; mobile static/collapsible. Bỏ khối slogan dưới danh mục, chuẩn select bằng appearance none và chevron riêng. Build exit0, ba service healthy; smoke catalogue đạt và xác nhận không còn khối note. Chưa kiểm tra cuộn/select trực quan trong trình duyệt.
+
+Logo CMS được giới hạn khung 54px trong toolbar70px, chừa nút menu; sửa cả sidebar/mobile và link về admin. Backend image rebuild exit0 và healthy; kiểm tra ba trang CMS đã đạt trước rebuild.

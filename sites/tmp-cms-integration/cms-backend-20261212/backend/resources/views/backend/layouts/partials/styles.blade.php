@@ -93,3 +93,13 @@
 </style>
 
 @stack('styles')
+
+<style>
+/* Keep the complete logo inside the existing 70px CMS toolbar. */
+.logo-header.nc-cms-logo-header {height:70px!important;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px!important;overflow:hidden;background:#fff!important;box-sizing:border-box;}
+.nc-cms-logo-header .nc-cms-logo {display:flex!important;align-items:center;justify-content:flex-start;flex:1 1 auto;min-width:0;width:auto!important;height:54px!important;max-width:170px;padding:0!important;line-height:1;}
+.nc-cms-logo-header .nc-cms-logo .navbar-brand {display:block!important;max-width:150px!important;width:100%!important;height:54px!important;max-height:54px!important;object-fit:contain;object-position:left center;margin:0!important;}
+.nc-cms-logo-header .nav-toggle {position:static!important;flex:0 0 auto;margin:0!important;}
+.nc-cms-logo-header .btn-toggle,.nc-cms-logo-header .topbar-toggler {color:#28445c!important;}
+.nc-cms-logo-header .topbar-toggler {flex:0 0 auto;}
+</style>
