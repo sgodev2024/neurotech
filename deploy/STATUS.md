@@ -56,3 +56,7 @@ Sản phẩm nổi bật dùng cùng component với cả demo và CMS, tối đ
 ## Nâng cấp giao diện thẻ sản phẩm
 
 Nền trung tính #F5F7FA, card trắng viền nhẹ bo 14px, ảnh vuông đồng đều, tên/quy cách/giá tách dòng; nút xem chi tiết dạng hàng ngang, hover có chiều sâu nhẹ. Giữ 8 sản phẩm, desktop 4 cột/mobile 2 cột và nút tới /san-pham. Build/TypeScript đạt, frontend healthy; kiểm tra HTML đủ card và liên kết. Chưa có kiểm tra trực quan trình duyệt.
+
+## Nâng cấp cụm tin tức và video
+
+Tin tức dùng NewsSection thống nhất cho demo/CMS: heading phân cấp, tab navy, bài nổi bật trong card ảnh trái/copy phải, bốn card phụ ảnh trên, nhãn chuyên mục và link đọc tiếp. Video đồng bộ viền/bo góc/spacing, trạng thái chọn có nền riêng, danh sách cuộn giữ chiều cao giới hạn. Mobile tin nổi bật xếp dọc, bài phụ hai cột và video một cột. Build/TypeScript đạt; HTML production xác nhận 1 bài nổi bật, 4 bài phụ, tab và 8 video; container healthy. Chưa nghiệm thu trực quan bằng trình duyệt.
