@@ -52,3 +52,7 @@ Thay HTML slider phụ thuộc Slick chưa khởi tạo bằng HomeCarousels: da
 Footer thống nhất dùng BrandFooter nền navy, logo gọn, ba nhóm liên kết, bản quyền/slogan và một dòng lưu ý; bỏ footer cũ cùng thông tin xã hội chưa cấu hình. Liên kết chính sách đã kiểm tra tồn tại trong route snapshot.
 
 Sản phẩm nổi bật dùng cùng component với cả demo và CMS, tối đa 8 sản phẩm, desktop 4 cột x 2 hàng; tablet/mobile 2 cột, không cuộn ngang. Thêm nút Xem thêm sản phẩm đến /san-pham. Khi CMS ít hơn 8 sản phẩm chỉ hiện số sản phẩm thực tế, không trộn demo. Build/TypeScript đạt, production HTML xác nhận 8 thẻ, nút xem thêm và một footer mới; frontend healthy. Chưa nghiệm thu trực quan trên trình duyệt.
+
+## Nâng cấp giao diện thẻ sản phẩm
+
+Nền trung tính #F5F7FA, card trắng viền nhẹ bo 14px, ảnh vuông đồng đều, tên/quy cách/giá tách dòng; nút xem chi tiết dạng hàng ngang, hover có chiều sâu nhẹ. Giữ 8 sản phẩm, desktop 4 cột/mobile 2 cột và nút tới /san-pham. Build/TypeScript đạt, frontend healthy; kiểm tra HTML đủ card và liên kết. Chưa có kiểm tra trực quan trình duyệt.

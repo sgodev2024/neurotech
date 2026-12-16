@@ -7,9 +7,9 @@ s=json.loads(Path('deploy/admin-preview-test-session.json').read_text());jar=htt
 with client.open('https://neurotechcare.vn/',timeout=30) as r:
  assert r.status==200
  html=r.read().decode()
-assert 'featured-products nc-featured-grid' in html
-assert html.count('class="product-item"')==8
-assert 'Xem thêm sản phẩm' in html
+assert 'nc-product-grid' in html
+assert html.count('class="nc-product"')==8
+assert 'Khám phá tất cả sản phẩm' in html
 assert html.count('class="nc-footer"')==1
 assert 'class="footer-v2"' not in html
 assert 'class="footer-v2__more"' not in html
