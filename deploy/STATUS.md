@@ -46,3 +46,9 @@ Khối video dùng component HomeVideos: danh sách 8 video có chiều cao theo
 ## Slider danh mục và thương hiệu — 16/12/2026
 
 Thay HTML slider phụ thuộc Slick chưa khởi tạo bằng HomeCarousels: danh mục hiển thị một banner trong viewport overflow hidden, chuyển bằng nút/dot; thương hiệu là hàng ngang 4 logo desktop, 2 mobile, cuộn riêng. Loại hai mục logo lặp do nguồn dùng cho carousel vô hạn. Đã kiểm tra asset đủ 6 banner/4 logo, build/TypeScript đạt, HTML production có slider mới và bỏ stack cũ; frontend healthy. Chưa kiểm tra trực quan bằng công cụ trình duyệt.
+
+## Footer và sản phẩm nổi bật — 16/12/2026
+
+Footer thống nhất dùng BrandFooter nền navy, logo gọn, ba nhóm liên kết, bản quyền/slogan và một dòng lưu ý; bỏ footer cũ cùng thông tin xã hội chưa cấu hình. Liên kết chính sách đã kiểm tra tồn tại trong route snapshot.
+
+Sản phẩm nổi bật dùng cùng component với cả demo và CMS, tối đa 8 sản phẩm, desktop 4 cột x 2 hàng; tablet/mobile 2 cột, không cuộn ngang. Thêm nút Xem thêm sản phẩm đến /san-pham. Khi CMS ít hơn 8 sản phẩm chỉ hiện số sản phẩm thực tế, không trộn demo. Build/TypeScript đạt, production HTML xác nhận 8 thẻ, nút xem thêm và một footer mới; frontend healthy. Chưa nghiệm thu trực quan trên trình duyệt.
