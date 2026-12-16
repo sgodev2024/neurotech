@@ -94,3 +94,7 @@ ProductDetail.tsx/CSS Modules thay phần chi tiết tối giản cho mọi SKU.
 NewsPages.tsx và CSS Modules mới cho /tin-tuc và /tin-tuc/{slug}: bài nổi bật, lọc 3 nhóm, tìm không dấu, phân trang 9 bài; trang đọc gồm ảnh cover, chuyên mục, tiêu đề, chia sẻ clipboard, nội dung đã sanitize và 3 bài liên quan. 47 body demo được tách khỏi .post-detail wrapper cũ để bỏ sidebar/heading trùng. CMS vẫn ưu tiên và nội dung được render qua danh sách tag/attribute giới hạn.
 
 Build exit0 và frontend healthy. Kiểm tra HTTP/HTML trang listing và bài hoi-thao-tap-huan-co-van-hoc-duong-mo-hinh-tien-phong-cham-soc-suc-khoe-tinh-than-hoc-sinh đạt: header chung, search/phân trang, detail một H1, link chia sẻ và bài liên quan. Phiên admin tạm đã đăng xuất/xóa. Chưa nghiệm thu trực quan/click trên trình duyệt.
+
+## Đồng bộ card bài liên quan
+
+Sửa selector .related h2 quá rộng thành heading trực tiếp của section. Card liên quan giữ type scale danh sách (19px desktop,16px tablet), clamp3 dòng và vùng mô tả cân đối. Mobile dùng card dọc cùng listing, 2 cột/1 cột theo breakpoint. Build/TypeScript đạt; cấu trúc listing/detail giữ nguyên.
