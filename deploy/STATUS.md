@@ -80,3 +80,7 @@ Logo CMS được giới hạn khung 54px trong toolbar70px, chừa nút menu; s
 ## Dropdown sắp xếp catalogue
 
 Thay select native bằng SortDropdown React/CSS Modules: trigger đồng bộ 50px, menu trắng bo góc/shadow, lựa chọn có checkmark. Hỗ trợ ArrowUp/Down, Home/End, Enter/Space, Escape, Tab và click outside. Chọn giá/tên giữ callback sắp xếp và reset trang. Build/TypeScript đạt; HTML production xác nhận listbox trigger và bỏ select cũ, smoke catalogue/category đạt. Chưa kiểm tra tương tác trực quan bằng trình duyệt.
+
+## Nút đặt mua tại catalogue
+
+Thẻ catalogue có nút Xem chi tiết và Đặt mua. ProductPurchase gọi API cart qua CSRF hiện có, quantity1, cập nhật badge bằng callback; chặn bấm lặp khi busy. Demo/thiếu backendId không gửi API, chỉ thông báo chưa mở bán; quote/out-of-stock hiển thị thông báo phù hợp. Có link giỏ sau thêm thành công. Build/TypeScript và HTML catalogue 12 cặp nút đạt, frontend healthy. Chưa thử đặt hàng với SKU production thực tế (catalogue CMS vẫn trống).
