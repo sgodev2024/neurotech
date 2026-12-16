@@ -84,3 +84,7 @@ Thay select native bằng SortDropdown React/CSS Modules: trigger đồng bộ 5
 ## Nút đặt mua tại catalogue
 
 Thẻ catalogue có nút Xem chi tiết và Đặt mua. ProductPurchase gọi API cart qua CSRF hiện có, quantity1, cập nhật badge bằng callback; chặn bấm lặp khi busy. Demo/thiếu backendId không gửi API, chỉ thông báo chưa mở bán; quote/out-of-stock hiển thị thông báo phù hợp. Có link giỏ sau thêm thành công. Build/TypeScript và HTML catalogue 12 cặp nút đạt, frontend healthy. Chưa thử đặt hàng với SKU production thực tế (catalogue CMS vẫn trống).
+
+## Trang chi tiết sản phẩm
+
+ProductDetail.tsx/CSS Modules thay phần chi tiết tối giản cho mọi SKU. Có breadcrumb, gallery/thumbnails/phóng to, giá và quy cách demo, trạng thái demo/CMS, số lượng, thêm giỏ bằng API CMS với quantity, thông báo và link giỏ; mô tả/thông số có sẵn và 4 sản phẩm liên quan ưu tiên cùng danh mục. Không tạo thông tin công dụng hoặc chứng nhận mới. Demo chặn mua; CMS dùng giá/tồn thực tế, chưa hỗ trợ variants CMS. Responsive một cột mobile. Build/TypeScript đạt, HTML Khương Thảo Đan Gold xác nhận gallery/2 quy cách/quantity/purchase/related, frontend healthy. Chưa kiểm thử trực quan và click bằng trình duyệt.
