@@ -98,3 +98,7 @@ Build exit0 và frontend healthy. Kiểm tra HTTP/HTML trang listing và bài ho
 ## Đồng bộ card bài liên quan
 
 Sửa selector .related h2 quá rộng thành heading trực tiếp của section. Card liên quan giữ type scale danh sách (19px desktop,16px tablet), clamp3 dòng và vùng mô tả cân đối. Mobile dùng card dọc cùng listing, 2 cột/1 cột theo breakpoint. Build/TypeScript đạt; cấu trúc listing/detail giữ nguyên.
+
+## Trang đảm bảo chất lượng mới
+
+QualityPage và CSS Modules thay nội dung main snapshot bằng hero/breadcrumb, hướng dẫn3 bước, thông báo nguồn demo và khu tra cứu. Giữ Quality component tìm số lô/mã mẫu/tên sản phẩm, details hồ sơ, giấy công bố, gallery ảnh/PDF, lọc năm/phân trang. Card/typography/spacing đồng bộ với catalogue/tin tức, responsive2 cột tài liệu mobile. Không thêm chứng nhận/công dụng mới; dữ liệu chưa quản lý qua CMS. Build/TypeScript đạt; HTTP/HTML xác nhận trang mới một H1/header chung, catalog JSON tải40 hồ sơ/891 phiếu. Chưa kiểm tra click/scroll trực quan bằng trình duyệt.

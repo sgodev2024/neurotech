@@ -12,6 +12,7 @@ import HomeCarousels from './HomeCarousels';
 import BrandFooter from './BrandFooter';
 import NewsSection from './NewsSection';
 import SiteHeader from './navigation/SiteHeader';
+import QualityPage from './quality/QualityPage';
 import {SourceNews,SourceProducts} from './SourceHomeSlots';
 import type {CmsData} from '../lib/cms';
 import {cmsRequest} from '../lib/cms-client';
@@ -67,6 +68,7 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(c.includes('product-where-to-buy__finder'))return <Pharmacies compact products={products} product={page.product?.path}/>;
   if(a.id==='phieu-kiem-nghiem')return <Quality show={(title,images)=>setModal({title,images})}/>;
   if(node.name==='main'){
+   if(page.path==='/dam-bao-chat-luong')return <QualityPage show={(title,images)=>setModal({title,images})}/>;
    if(cms?.enabled&&page.path!=='/'&&!['/nha-thuoc','/dam-bao-chat-luong','/tich-diem','/tat-ca-trang'].includes(page.path))return <LiveCommerce  route={page.path} cms={cms} onCartChange={setLiveCount}/>;
    if(page.path==='/nha-thuoc')return <Pharmacies products={products}/>;
    if(page.path==='/gio-hang'||page.path==='/thanh-toan')return ready?<Cart cart={cart} setCart={setCart} checkout={page.path==='/thanh-toan'}/>:<main className="clone-workflow">Đang tải giỏ hàng…</main>;
