@@ -12,6 +12,9 @@ for marker in ['nc-catalog','nc-catalog-toolbar','nc-catalog-sidebar','nc-catalo
 assert html.count('class="nc-product"')==12
 assert 'clone-catalog-layout' not in html
 assert 'nc-catalog-note' not in html
+assert 'aria-haspopup="listbox"' in html
+assert 'catalogue-sort-options' in html
+assert '<select' not in html
 with client.open('https://neurotechcare.vn/danh-muc/tieu-hoa/',timeout=30) as r:
  category=r.read().decode();assert r.status==200;assert 'nc-catalog' in category
 request=urllib.request.Request('https://neurotechcare.vn/admin/logout',data=urlencode({'_token':s['csrf']}).encode(),headers={'Referer':'https://neurotechcare.vn/admin/config/website-status'});client.open(request,timeout=30).close()
