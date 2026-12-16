@@ -64,3 +64,9 @@ Tin tức dùng NewsSection thống nhất cho demo/CMS: heading phân cấp, ta
 ## Trang danh mục sản phẩm mới
 
 ProductCatalogue thay layout danh mục cũ ở /san-pham, /danh-muc/* và /tim-kiem: breadcrumb/heading riêng, sidebar danh mục với số lượng, tìm tên/SKU không dấu, sắp xếp giá/tên, 12 sản phẩm/trang, reset trang khi thay filter, trạng thái rỗng. Card đồng bộ trang chủ; desktop ba cột cạnh sidebar, mobile hai cột và danh mục thu gọn. Giữ nguồn demo/CMS và liên kết chi tiết. Build/TypeScript đạt, HTML production xác nhận 12 card, toolbar/phân trang và danh mục con hoạt động; frontend healthy. Chưa kiểm tra thao tác trực quan bằng trình duyệt.
+
+## Điều hướng dùng chung Next.js
+
+Thay menu snapshot/trang con bằng components/navigation/SiteHeader.tsx và SiteHeader.module.css. Website render một header dùng chung trước nội dung đã parse; bỏ HTML header cũ. Dùng next/link, active route theo trang và danh mục con, dropdown giới thiệu/sản phẩm lấy category CMS, icon tìm kiếm/cart, form tìm kiếm, badge số lượng cart, menu mobile. Có aria-expanded/controls, skip link, Escape/click outside. Bỏ các link mạng xã hội đơn vị mẫu khỏi header.
+
+Build/TypeScript đạt, production HTML kiểm tra 10 loại trang (home/catalogue/category/product/news/article/cart/quality/pharmacy/points) chỉ một header mới và không còn header cũ; frontend healthy. Chưa nghiệm thu trực quan và thao tác trình duyệt thực tế.
