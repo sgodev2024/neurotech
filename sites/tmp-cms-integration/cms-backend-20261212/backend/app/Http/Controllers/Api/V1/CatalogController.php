@@ -33,7 +33,7 @@ class CatalogController extends Controller
             'available' => (int) $p->quantity, 'spec' => $p->description_short ?? '',
             'description' => $description->text($descriptionHtml), 'descriptionHtml' => $descriptionHtml,
             'brand' => $p->brand?->name ?? '', 'brandSlug' => $p->brand?->slug ?? '',
-            'images' => collect([$p->image])->merge($p->images->filter(fn ($media) => $media->isImage())->pluck('image'))->filter()->unique()->values()->map(fn ($image) => ['url' => showImage($image), 'alt' => $p->name])->all(),
+            'images' => collect([showImage($p->image)])->merge($p->images->filter(fn ($media) => $media->isImage())->pluck('image'))->filter()->unique()->values()->map(fn ($image) => ['url' => showImage($image), 'alt' => $p->name])->all(),
             'attributes' => $p->attributeValues->mapWithKeys(fn ($v) => [$v->attribute?->name ?? (string) $v->attribute_id => $v->value])->all(),
             'shippingFee' => $p->shipping_fee === null ? null : (int) $p->shipping_fee,
             'vatRate' => null, 'documents' => [], 'variants' => [], 'compatibleIds' => [],

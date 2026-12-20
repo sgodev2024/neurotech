@@ -239,7 +239,7 @@ function saveOriginalImages($request, string $inputName, string $directory = 'im
 function showImage($path, $default = 'image-default.jpg')
 {
     if (!$path) {
-        return $default ? asset('backend/assets/img/' . $default) : '';
+        return $default ? ($default === 'image-default.jpg' ? asset('cms-logo.svg') : asset('backend/assets/img/' . $default)) : '';
     }
 
     if (filter_var($path, FILTER_VALIDATE_URL)) {
@@ -260,7 +260,7 @@ function showImage($path, $default = 'image-default.jpg')
         return asset($cleanPath);
     }
 
-    return $default ? asset('backend/assets/img/' . $default) : '';
+    return $default ? ($default === 'image-default.jpg' ? asset('cms-logo.svg') : asset('backend/assets/img/' . $default)) : '';
 }
 
 function logInfo($message)
