@@ -12,6 +12,15 @@ use Illuminate\Support\Str;
 
 class CheckoutController extends Controller
 {
+    private function productQuery(string $sku)
+    {
+        // Match the public API contract: an uncoded product uses its database ID.
+        $coded = SgoProduct::where('code', $sku);
+        if ($coded->exists()) return $coded;
+        return SgoProduct::whereKey(ctype_digit($sku) ? (int) $sku : 0)
+            ->where(fn ($q) => $q->whereNull('code')->orWhere('code', ''));
+    }
+
     private function validatePayment(Request $r): void
     {
         $v = $r->validate(['payment_method' => 'required|in:COD,BANK']);
@@ -47,7 +56,7 @@ class CheckoutController extends Controller
     public function add(Request $r)
     {
         $v = $r->validate(['sku' => 'required|string|max:100', 'quantity' => 'required|integer|min:1|max:999', 'unit' => 'nullable|string|max:30']);
-        $p = SgoProduct::where('code', $v['sku'])->firstOrFail();
+        $p = $this->productQuery($v['sku'])->firstOrFail();
         $cart = $r->session()->get('api_cart', []);
         $qty = ($cart[$p->id]['qty'] ?? 0) + $v['quantity'];
         $this->purchasable($p, $qty);
@@ -81,7 +90,7 @@ class CheckoutController extends Controller
         // Stable ordering prevents opposite lock acquisition when two customers order the same SKUs.
         $items = collect($v['items'])->sortBy('sku');
         foreach ($items as $item) {
-            $q = SgoProduct::where('code', $item['sku']);
+            $q = $this->productQuery($item['sku']);
             if ($lock) {
                 $q->lockForUpdate();
             }

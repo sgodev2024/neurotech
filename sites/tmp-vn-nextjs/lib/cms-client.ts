@@ -7,7 +7,7 @@ export async function cmsRequest<T=any>(path:string,options:{method?:string;body
  if(options.key)headers['Idempotency-Key']=options.key;
  const response=await fetch('/api/cms/'+path,{method,headers,credentials:'same-origin',cache:'no-store',body:options.body===undefined?undefined:JSON.stringify(options.body)});
  const payload=await response.json().catch(()=>({message:'Phản hồi CMS không hợp lệ.'}));
- if(!response.ok)throw new CmsError(payload.message||'Không thể thực hiện yêu cầu.',response.status,payload.errors);
+ if(!response.ok)throw new CmsError(payload.message||payload.error?.message||'Không thể thực hiện yêu cầu.',response.status,payload.errors||payload.error?.field_errors);
  return payload;
 }
 async function csrf(){const r=await fetch('/api/cms/csrf-cookie',{credentials:'same-origin',cache:'no-store'});if(!r.ok)throw new CmsError('Không khởi tạo được phiên bảo mật CMS.',r.status);}
