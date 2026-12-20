@@ -36,12 +36,20 @@ class StorefrontController extends Controller
             'image' => $c->image, 'videoUrl' => $c->video_url, 'topic' => $c->topic, 'categoryId' => $c->category_index,
             'status' => 'published', 'verified' => (bool) $c->verified, 'seoTitle' => $c->seo_title, 'seoDescription' => $c->seo_description, 'updatedAt' => $c->updated_at,
         ])->all();
-        $news = SgoNews::where('is_published', true)->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()))->get()->map(fn ($c) => [
-            'id' => 'news-'.$c->id, 'type' => 'article', 'slug' => $c->slug, 'title' => $c->title, 'body' => strip_tags($c->content ?? ''), 'summary' => $c->description_seo ?: mb_substr(strip_tags($c->content ?? ''), 0, 200),
-            'image' => $c->image ? showImage($c->image) : null, 'status' => 'published', 'verified' => false, 'seoTitle' => $c->title_seo, 'seoDescription' => $c->description_seo, 'updatedAt' => $c->updated_at?->toIso8601String(),
-        ])->all();
-        $allPages=Page::orderByDesc('id')->get()->unique(fn($c)=>\App\Services\StorefrontPages::slug($c->slug));
         $rich=app(\App\Services\ProductDescription::class);
+        $news = SgoNews::where('is_published', true)->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()))->get()->map(function ($c) use ($rich) {
+            $html = $rich->html($c->content ?? '');
+            $text = $rich->text($html);
+            $summary = html_entity_decode(strip_tags($c->description_seo ?: mb_substr($text, 0, 200)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            return [
+                'id' => 'news-'.$c->id, 'type' => 'article', 'slug' => $c->slug,
+                'title' => html_entity_decode($c->title, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                'body' => $text, 'bodyHtml' => $html, 'summary' => trim($summary),
+                'image' => $c->image ? showImage($c->image) : null, 'status' => 'published', 'verified' => false,
+                'seoTitle' => $c->title_seo, 'seoDescription' => $summary, 'updatedAt' => $c->updated_at?->toIso8601String(),
+            ];
+        })->all();
+        $allPages=Page::orderByDesc('id')->get()->unique(fn($c)=>\App\Services\StorefrontPages::slug($c->slug));
         $pages=$allPages->where('status',true)->map(function($c)use($rich){$html=$rich->html($c->content??'');return ['id'=>'page-'.$c->id,'type'=>'policy','slug'=>\App\Services\StorefrontPages::slug($c->slug),'title'=>$c->title,'body'=>$rich->text($html),'bodyHtml'=>$html,'status'=>'published','verified'=>false,'updatedAt'=>$c->updated_at?->toIso8601String()];})->all();
         $pageSlugs=$allPages->map(fn($c)=>\App\Services\StorefrontPages::slug($c->slug))->all();
         $custom=array_filter($custom,fn($c)=>$c['type']!=='policy'||!in_array($c['slug'],$pageSlugs,true));
