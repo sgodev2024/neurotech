@@ -360,18 +360,25 @@ class ConfigController extends Controller
 
     public function saveHealthBanner(Request $request)
     {
+        $topic = $request->routeIs('admin.config.partner-banners.save') ? 'partner' : 'health';
         $v=$request->validate(['id'=>'nullable|string','title'=>'required|string|max:150','link'=>'required|string|max:255','position'=>'required|integer|min:0|max:999','status'=>'required|in:draft,published','image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048']);
         if(!preg_match('~^/(?!/)[^\\\\]*$~',$v['link']))throw \Illuminate\Validation\ValidationException::withMessages(['link'=>'Nhập đường dẫn nội bộ, ví dụ /danh-muc/tieu-hoa/']);
-        $q=\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->where('topic','health');
+        $q=\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->where('topic',$topic);
         $old=!empty($v['id'])?(clone $q)->where('id',$v['id'])->first():null;
         abort_if(!empty($v['id'])&&!$old,404);
         if(!$old&&!$request->hasFile('image'))throw \Illuminate\Validation\ValidationException::withMessages(['image'=>'Vui lòng chọn ảnh banner.']);
         $data=['title'=>$v['title'],'body'=>$v['link'],'category_index'=>$v['position'],'status'=>$v['status'],'updated_at'=>now()];
         if($request->hasFile('image'))$data['image']=showImage(saveImage($request,'image','health_banners'));
-        if($old)$q->where('id',$old->id)->update($data);else $q->insert($data+['id'=>(string)\Illuminate\Support\Str::uuid(),'slug'=>'health-'.\Illuminate\Support\Str::uuid(),'type'=>'banner','topic'=>'health','created_at'=>now()]);
-        return back()->with('success','Đã lưu banner danh mục sức khỏe.');
+        if($old)$q->where('id',$old->id)->update($data);else $q->insert($data+['id'=>(string)\Illuminate\Support\Str::uuid(),'slug'=>$topic.'-'.\Illuminate\Support\Str::uuid(),'type'=>'banner','topic'=>$topic,'created_at'=>now()]);
+        return back()->with('success','Đã lưu cấu hình.');
     }
-    public function deleteHealthBanner(string $id){\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->where('topic','health')->where('id',$id)->delete();return back()->with('success','Đã xóa banner.');}
+    public function deleteHealthBanner(string $id)
+    {
+        $topic = request()->routeIs('admin.config.partner-banners.delete') ? 'partner' : 'health';
+        \Illuminate\Support\Facades\DB::table('storefront_content')
+            ->where('type','banner')->where('topic',$topic)->where('id',$id)->delete();
+        return back()->with('success','Đã xóa mục hiển thị.');
+    }
 
     public function configSlider()
     {
@@ -382,7 +389,7 @@ class ConfigController extends Controller
             ];
         });
 
-        return view('backend.config.slider', ['images'=>$images,'healthBanners'=>\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->where('topic','health')->orderBy('category_index')->get()]);
+        return view('backend.config.slider', ['images'=>$images,'healthBanners'=>\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->whereIn('topic',['health','partner'])->orderBy('category_index')->orderBy('id')->get()->groupBy('topic')]);
     }
 
     public function handleSubmitSlider(Request $request)

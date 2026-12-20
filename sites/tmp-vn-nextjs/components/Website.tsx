@@ -62,7 +62,7 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(page.path==='/'&&c.includes('section-slider')&&cms?.sliders?.length)return c.includes('d-sm-block')?<></>:<HomeSlider slides={cms.sliders}/>;
   if(c.includes('section-videos-v2'))return <HomeVideos content={cms?.content}/>;
   if(c.includes('home-banners-v2'))return <HomeCarousels kind="categories" content={cms?.content}/>;
-  if(c.includes('section-home-brands-v2'))return <HomeCarousels kind="brands"/>;
+  if(c.includes('section-home-brands-v2'))return <HomeCarousels kind="brands" content={cms?.content}/>;
   if(page.path==='/'&&c.includes('news-v2')&&cms)return <NewsSection articles={cms.content.filter(x=>x.type==='article')}/>;
   if(page.path==='/'&&c.includes('featured-products'))return <SourceProducts products={cms?.products||products}/>;
   if(node.name==='footer'||c.includes('footer-v2'))return <BrandFooter/>;

@@ -256,6 +256,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
             route::get('config-payment/{id?}', [ConfigController::class, 'configPayment'])->name('config-payment');
             route::post('config-payment', [ConfigController::class, 'configPaymentPost']);
             route::put('config-payment', [ConfigController::class, 'handleChangePublishPayment'])->name('handle-change-publish-payment');
+            Route::post('partner-banners', [ConfigController::class, 'saveHealthBanner'])->name('partner-banners.save');
+            Route::delete('partner-banners/{id}', [ConfigController::class, 'deleteHealthBanner'])->name('partner-banners.delete');
             Route::post('health-banners',[ConfigController::class,'saveHealthBanner'])->name('health-banners.save');
             Route::delete('health-banners/{id}',[ConfigController::class,'deleteHealthBanner'])->name('health-banners.delete');
             route::get('config-slider', [ConfigController::class, 'configSlider'])->name('config-slider');
