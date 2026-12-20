@@ -26,10 +26,11 @@ class NewsController extends Controller
 
             return DataTables::of($data)
                 ->addColumn('title', function ($row) {
-                    return "<a href=" . route('admin.news.edit', $row->id) . "><strong class='text-primary'>$row->title</strong></a>";
+                    return '<a href="'.e(route('admin.news.edit', $row->id)).'"><strong class="text-primary">'.e($row->title).'</strong></a>';
                 })
                 ->addColumn('slug', function ($row) {
-                    return "<a target='_blank' href=" . route('news.list', $row->slug) . ">" . route('news.list', $row->slug) . "</a>";
+                    $url = rtrim(config('app.frontend_url'), '/').'/tin-tuc/'.rawurlencode($row->slug).'/';
+                    return '<a target="_blank" rel="noopener noreferrer" href="'.e($url).'">'.e($url).'</a>';
                 })
                 ->addColumn('checkbox', function ($row) {
                     return '<input type="checkbox" class="row-checkbox" value="' . $row->id . '" />';
