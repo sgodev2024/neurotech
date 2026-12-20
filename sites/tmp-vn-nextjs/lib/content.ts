@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 export type Variant = {id:string;name:string;price:number};
-export type Product = {name:string;path:string;price:number;variants:Variant[];images:string[];structured:Record<string,unknown>[];backendId?:number;sku?:string;categorySlug?:string;available?:number;description?:string;unit?:string;sellMode?:string;status?:string};
+export type Product = {name:string;path:string;price:number;variants:Variant[];images:string[];structured:Record<string,unknown>[];backendId?:number;sku?:string;categorySlug?:string;available?:number;description?:string;descriptionHtml?:string;unit?:string;sellMode?:string;status?:string};
 export type PageData = {path:string;title:string;description:string;html:string;styles:string;css:string[];product:Product|null};
 type Entry={key:string;path:string;title:string;product:Product|null};
 export function index():Record<string,Entry> {return JSON.parse(fs.readFileSync(path.join(process.cwd(),'data/index.json'),'utf8'));}
