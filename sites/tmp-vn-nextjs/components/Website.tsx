@@ -65,7 +65,7 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(c.includes('section-home-brands-v2'))return <HomeCarousels kind="brands" content={cms?.content}/>;
   if(page.path==='/'&&c.includes('news-v2')&&cms)return <NewsSection articles={cms.content.filter(x=>x.type==='article')}/>;
   if(page.path==='/'&&c.includes('featured-products'))return <SourceProducts products={cms?.products||products}/>;
-  if(node.name==='footer'||c.includes('footer-v2'))return <BrandFooter/>;
+  if(node.name==='footer'||c.includes('footer-v2'))return <BrandFooter business={cms?.business}/>;
   if(c.includes('footer-v2__more'))return <></>;
 
   if(c.includes('product-where-to-buy__finder'))return <Pharmacies compact products={products} product={page.product?.path}/>;
