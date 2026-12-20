@@ -152,6 +152,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::prefix('order')->name('order.')->controller(OrderController::class)->group(function () {
             Route::get('',  'index')->name('index');
             Route::get('detail/{id}',  'detail')->name('detail');
+            Route::delete('{id}', 'destroy')->name('destroy');
             Route::post('{id}/shipping-fee','confirmShipping')->name('shipping-fee');
             Route::post('updateStatus',  'updateOrderStatus')->name('updateOrderStatus');
             Route::post('export-pdf',  'exportPDF')->name('exportPDF');

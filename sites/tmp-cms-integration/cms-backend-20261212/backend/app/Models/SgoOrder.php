@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SgoOrder extends Model
 {
-    use HasFactory;
+    use HasFactory, \Illuminate\Database\Eloquent\SoftDeletes;
     protected $table = 'sgo_orders';
     protected $casts = ['shipping_fee_pending'=>'boolean'];
     // Legacy columns are non-null on a fresh SQLite DB; both API and Blade use fullname.

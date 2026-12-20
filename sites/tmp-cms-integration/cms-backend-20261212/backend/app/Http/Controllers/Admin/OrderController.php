@@ -67,7 +67,11 @@ class OrderController extends Controller
                 ->addColumn('created_at', function ($row) {
                     return Carbon::parse($row->created_at)->format('d/m/Y');
                 })
+                ->addColumn('action', function ($row) {
+                    return '<a class="btn btn-sm btn-outline-primary" href="'.e(route('admin.order.detail', $row->id)).'">Xem</a> <button type="button" class="btn btn-sm btn-outline-danger delete-order" data-url="'.e(route('admin.order.destroy', $row->id)).'">Xóa</button>';
+                })
                 ->rawColumns([
+                    'action',
                     'id',
                     'email',
                     'customer_type',
@@ -79,6 +83,12 @@ class OrderController extends Controller
                 ->make(true);
         }
         return view('backend.order.index', compact('page', 'title'));
+    }
+
+    public function destroy(string $id)
+    {
+        SgoOrder::findOrFail($id)->delete();
+        return response()->json(['message' => 'Đã xóa đơn hàng khỏi danh sách.']);
     }
 
     public function detail($id)

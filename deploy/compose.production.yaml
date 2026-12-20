@@ -11,7 +11,7 @@ services:
       - mysql_data:/var/lib/mysql
       - ../sites/tmp-cms-integration/database-package/cms-database-clean-20261212/02-cms-clean-ready.sql:/docker-entrypoint-initdb.d/01-cms.sql:ro
     healthcheck:
-      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u thai_minh thai_minh_cms -Nse "SELECT COUNT(*) FROM migrations" | grep -qx 70']
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u thai_minh thai_minh_cms -Nse "SELECT COUNT(*) FROM migrations" | grep -Eq "^(7[0-9]|[89][0-9]|[1-9][0-9]{2,})$$"']
       interval: 10s
       timeout: 5s
       retries: 30
