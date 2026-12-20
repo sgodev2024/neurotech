@@ -64,6 +64,10 @@ class SgoProduct extends Model
 
         // Keep ordinary stock states in sync with inventory, preserving explicit special states.
         static::saving(function ($product) {
+            // An empty optional discount means no discount, including on updates.
+            if ($product->discount_value === null || $product->discount_value === '') {
+                $product->discount_value = 0;
+            }
             if ($product->isDirty('quantity') && !in_array($product->stock_status, ['PREORDER', 'DISCONTINUED'], true)) {
                 $product->stock_status = (int) $product->quantity > 0 ? 'IN_STOCK' : 'OUT_OF_STOCK';
             }
