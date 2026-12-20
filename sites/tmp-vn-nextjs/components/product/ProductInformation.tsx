@@ -1,10 +1,11 @@
 'use client';
-import {createElement} from 'react';
+import {createElement,useState} from 'react';
 import parse,{Element,domToReact,type DOMNode,type HTMLReactParserOptions,attributesToProps} from 'html-react-parser';
 import type {Product} from '../../lib/content';
 import styles from '../ProductDetail.module.css';
 
 export default function ProductInformation({product}:{product:Product}){
+ const [expanded,setExpanded]=useState(false);
  const headings:{id:string;title:string}[]=[];
  let headingIndex=0;
  const options:HTMLReactParserOptions={replace(node){
@@ -26,7 +27,7 @@ export default function ProductInformation({product}:{product:Product}){
  }};
  const content=product.descriptionHtml?parse(product.descriptionHtml,options):<p>{product.description||'Nội dung chi tiết đang được cập nhật.'}</p>;
  return <section className={styles.information} id="thong-tin-san-pham">
-  <nav className={styles.contents} aria-label="Nội dung sản phẩm"><h2>Thông tin sản phẩm</h2>{headings.length?headings.map(h=><a key={h.id} href={'#'+h.id}>{h.title}</a>):<a href="#product-content">Mô tả sản phẩm</a>}</nav>
-  <article className={styles.richContent} id="product-content">{content}</article>
+  <nav className={styles.contents} aria-label="Nội dung sản phẩm"><h2>Thông tin sản phẩm</h2>{headings.length?headings.map(h=><a key={h.id} href={'#'+h.id} onClick={()=>setExpanded(true)}>{h.title}</a>):<a href="#product-content">Mô tả sản phẩm</a>}</nav>
+  <div><article className={styles.richContent} id="product-content"><div className={styles.descriptionViewport} data-collapsed={!expanded}>{content}</div></article><button type="button" className={styles.expand} aria-expanded={expanded} onClick={()=>setExpanded(value=>!value)}>{expanded?'Thu gọn ▲':'Xem thêm ▼'}</button></div>
  </section>;
 }
