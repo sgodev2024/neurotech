@@ -1,0 +1,30 @@
+'use client';
+import {useEffect,useState} from 'react';
+import Link from 'next/link';
+import {cmsRequest} from '../../lib/cms-client';
+import {money} from '../../lib/cart.mjs';
+import styles from './OrderSuccessPage.module.css';
+
+type Order={id:string;createdAt:string;status:string;payment:string;subtotal:number;shipping:number|null;total:number|null;items:{sku:string;name:string;qty:number;price:number;unit:string}[];contact:{name:string;phone:string;email:string;address:string;payment:string};bankTransfer?:{accounts:{bankName:string;accountNumber:string;accountName:string}[];reference:string;amount:number|null;qrUrl?:string|null}|null};
+const statuses:Record<string,string>={PENDING:'Chờ xác nhận',CONFIRMED:'Đã xác nhận',DELIVERED:'Đã giao hàng',CANCELLED:'Đã hủy'};
+export function OrderSuccessView({order,error,loading}:{order:Order|null;error:string;loading:boolean}){
+ const [copied,setCopied]=useState(false);
+ async function copy(){if(!order)return;try{await navigator.clipboard.writeText(order.id);setCopied(true);}catch{setCopied(false);}}
+ return <main className={styles.page} data-order-success="redesigned"><div className={styles.container}>
+  <nav className={styles.breadcrumb} aria-label="Đường dẫn"><Link href="/">Trang chủ</Link><span>/</span><span>Thông tin đơn hàng</span></nav>
+  {loading?<section className={styles.state} role="status"><div className={styles.loading}>◌</div><h1>Đang tải đơn hàng…</h1><p>Vui lòng chờ trong giây lát.</p></section>:!order?<section className={styles.state}><h1>Thông tin đơn hàng</h1><p role="alert">{error||'Chưa có thông tin đơn hàng.'}</p><Link href="/san-pham" className={styles.primary}>Khám phá sản phẩm →</Link></section>:<>
+   <header className={styles.hero}><span className={styles.check} aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m5 12 5 5L20 7"/></svg></span><p className={styles.eyebrow}>CẢM ƠN BẠN ĐÃ CHỌN NEUROTECH CARE</p><h1>{order.status==='CANCELLED'?'Thông tin đơn hàng':'Đã tiếp nhận đơn hàng của bạn'}</h1><p>Thông tin đơn hàng được lưu bên dưới để bạn tiện kiểm tra.</p><div className={styles.orderCode}><span>Mã đơn hàng</span><strong>{order.id}</strong><button onClick={copy} type="button" aria-label="Sao chép mã đơn hàng">{copied?'Đã sao chép':'Sao chép'}</button></div><span className={styles.srOnly} role="status">{copied?'Đã sao chép mã đơn hàng':''}</span></header>
+   <div className={styles.overview}><div><span>Ngày đặt hàng</span><strong>{new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'}).format(new Date(order.createdAt))}</strong></div><div><span>Trạng thái đơn hàng</span><strong className={styles.status}>{statuses[order.status]||'Đang cập nhật'}</strong></div><div><span>Phương thức thanh toán</span><strong>{order.contact.payment==='BANK'?'Chuyển khoản ngân hàng':'Thanh toán khi nhận hàng'}</strong></div><div><span>Tình trạng thanh toán</span><strong>{order.payment==='paid'?'Đã thanh toán':'Chưa thanh toán'}</strong></div></div>
+   <div className={styles.layout}><section className={styles.card}><div className={styles.cardTitle}><h2>Chi tiết đơn hàng</h2><span>{order.items.reduce((sum,item)=>sum+item.qty,0)} sản phẩm</span></div><div className={styles.items}>{order.items.map((item,i)=><article className={styles.item} key={item.sku+'-'+i}><div className={styles.itemNumber}>{String(i+1).padStart(2,'0')}</div><div><h3>{item.name}</h3><p>{item.unit&&<>{item.unit} · </>}Số lượng: {item.qty}</p><span>{money(item.price)} / sản phẩm</span></div><strong>{money(item.price*item.qty)}</strong></article>)}</div><dl className={styles.amounts}><div><dt>Tạm tính</dt><dd>{money(order.subtotal)}</dd></div>{order.shipping!==null&&order.shipping>0&&<div><dt>Phí giao hàng</dt><dd>{money(order.shipping)}</dd></div>}<div className={styles.total}><dt>{order.total===null?'Tổng tiền hàng':'Tổng thanh toán'}</dt><dd>{money(order.total??order.subtotal)}</dd></div></dl></section>
+    <aside className={styles.side}><section className={styles.card}><div className={styles.cardTitle}><h2>Thông tin nhận hàng</h2></div><div className={styles.recipient}><strong>{order.contact.name}</strong><a href={'tel:'+order.contact.phone}>{order.contact.phone}</a>{order.contact.email&&<span>{order.contact.email}</span>}<p>{order.contact.address}</p></div></section>
+     {order.bankTransfer&&<section className={styles.card}><div className={styles.cardTitle}><h2>Thông tin chuyển khoản</h2></div><div className={styles.bank}>{order.bankTransfer.accounts.map((account,i)=><div key={i}><strong>{account.bankName}</strong><span>{account.accountNumber}</span>{account.accountName&&<span>{account.accountName}</span>}</div>)}<p>Nội dung: <strong>{order.bankTransfer.reference}</strong></p>{order.bankTransfer.amount!==null&&<p>Số tiền: <strong>{money(order.bankTransfer.amount)}</strong></p>}{order.bankTransfer.qrUrl&&<img className={styles.qr} src={order.bankTransfer.qrUrl} alt="Mã QR chuyển khoản đơn hàng"/>}</div></section>}
+    </aside></div>
+   <div className={styles.actions}><Link className={styles.primary} href="/san-pham">Tiếp tục mua sắm <span>→</span></Link><Link className={styles.secondary} href="/">Về trang chủ</Link></div>
+  </>}
+ </div></main>;
+}
+export default function OrderSuccessPage(){
+ const [order,setOrder]=useState<Order|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true);
+ useEffect(()=>{let active=true;const id=new URLSearchParams(location.search).get('order');if(!id){setError('Chưa có mã đơn hàng để tra cứu.');setLoading(false);return;}cmsRequest<{data:Order}>('orders/'+encodeURIComponent(id)).then(r=>{if(active)setOrder(r.data);}).catch(e=>{if(active)setError(e.status===404?'Không tìm thấy đơn hàng trong phiên truy cập này. Vui lòng mở lại bằng trình duyệt đã đặt hàng.':e.message);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[]);
+ return <OrderSuccessView order={order} error={error} loading={loading}/>;
+}
