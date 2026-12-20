@@ -22,8 +22,10 @@ try:
   except urllib.error.HTTPError as e:return e.code,json.load(e)
  sku=str(p.get('sku') or p['id']);status,payload=request('cart',{'sku':sku,'quantity':1});assert status==200,(status,payload)
  status,payload=request('cart/items/'+str(p['id']),{'qty':2},'PATCH');assert status==200 and payload['data'][0]['qty']==2
+ page=get('/gio-hang/');assert 'data-cart-page="redesigned"' in page
  status,payload=request('cart/items/'+str(p['id']),{},'DELETE');assert status==200 and not payload['data']
- for path in ['/gio-hang/','/thanh-toan/']:assert 'clone-workflow' in get(path)
+ assert 'data-cart-page="redesigned"' in get('/gio-hang/')
+ assert 'clone-workflow' in get('/thanh-toan/')
  print(json.dumps({'passed':True,'csrfAndSession':True,'addUpdateDelete':True,'cartCheckoutPages':True,'enabledPayments':data['settings']['paymentMethods']}))
 
 finally:
