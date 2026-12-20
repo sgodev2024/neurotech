@@ -63,11 +63,16 @@
                             @enderror
                         </div>
 
+                        <div class="mb-3">
+                            <label for="legal_representative" class="form-label">Đại diện pháp luật</label>
+                            <input type="text" id="legal_representative" name="legal_representative" maxlength="255"
+                                class="form-control" value="{{ old('legal_representative', $config->legal_representative ?? '') }}">
+                        </div>
                         <div class="col-md-6 mb-3">
                             <label for="tax_code" class="form-label">Mã số thuế</label>
                             <input type="text" id="tax_code" name="tax_code"
                                 class="form-control @error('tax_code') is-invalid @enderror"
-                                placeholder="Enter tax code" value="{{ old('tax_code', $config->tax_code ?? '') }}">
+                                maxlength="255" placeholder="Nhập mã số thuế hoặc nội dung đăng ký doanh nghiệp" value="{{ old('tax_code', $config->tax_code ?? '') }}">
                             @error('tax_code')
                             <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

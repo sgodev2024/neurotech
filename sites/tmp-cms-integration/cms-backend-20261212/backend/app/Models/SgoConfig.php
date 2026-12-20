@@ -12,6 +12,7 @@ class SgoConfig extends Model
     protected $table = 'sgo_config';
     protected $fillable = [
         'company_name',
+        'legal_representative',
         'address',
         'warehouse',
         'phone',

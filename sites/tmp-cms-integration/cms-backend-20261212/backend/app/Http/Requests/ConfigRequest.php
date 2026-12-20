@@ -23,11 +23,12 @@ class ConfigRequest extends FormRequest
     {
         return [
             'company_name' => 'nullable|string|max:255',
+            'legal_representative' => 'nullable|string|max:255',
             'address' => 'nullable|string|max:255',
             'warehouse' => 'nullable|string|max:255',
             'phone' => 'nullable|string|max:15',
             'email' => 'nullable|email|max:255',
-            'tax_code' => 'nullable|string|max:50',
+            'tax_code' => 'nullable|string|max:255',
             'link_fb' => 'nullable|url|max:1000',
             'link_ig' => 'nullable|url|max:1000',
             'link_youtube' => 'nullable|url|max:1000',
