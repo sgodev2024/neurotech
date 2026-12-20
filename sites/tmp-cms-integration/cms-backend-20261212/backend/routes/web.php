@@ -137,6 +137,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::delete('delete-image/{id}', [ProductController::class, 'deleteImageAjax'])->name('delete-image');
         });
 
+        Route::prefix('marketing/videos')->name('marketing.videos.')->controller(\App\Http\Controllers\Admin\VideoController::class)->group(function(){Route::get('', 'index')->name('index');Route::get('create','create')->name('create');Route::get('{id}/edit','edit')->name('edit');Route::post('','save')->name('store');Route::post('{id}','save')->name('update');Route::delete('{id}','destroy')->name('destroy');});
         route::prefix('marketing')->name('marketing.')->controller(HistorySearchController::class)->group(function () {
             route::get('history-search', 'index')->name('history-search');
         });

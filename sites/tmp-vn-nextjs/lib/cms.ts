@@ -4,7 +4,7 @@ import demo from '../data/demo-storefront.json';
 import {withDemoSections} from './demo-storefront.mjs';
 import {headers} from 'next/headers';
 import {backendOrigin,mapProduct,mediaUrl} from './cms-contract.mjs';
-export type CmsContent={id:string;type:string;slug:string;title:string;body:string;bodyHtml?:string;summary?:string;image?:string};
+export type CmsContent={id:string;type:string;slug:string;title:string;body:string;bodyHtml?:string;videoUrl?:string;summary?:string;image?:string};
 export type CmsData={enabled:boolean;paymentMethods?:string[];contactChannels?:{items:{id:string;name:string;url:string}[];options:{size_scale?:number;location?:string;bottom_offset?:number;effects_enabled?:boolean;show_desktop?:boolean;show_mobile?:boolean;hotline_bar_enabled?:boolean}};sliders?:{id:number;image:string;alt:string}[];products:ReturnType<typeof mapProduct>[];categories:{id?:number;parentId?:number;name:string;slug:string}[];content:CmsContent[];error?:string};
 export function configured(){return Boolean(process.env.CMS_BACKEND_URL);}
 export const cmsData=cache(async function():Promise<CmsData>{

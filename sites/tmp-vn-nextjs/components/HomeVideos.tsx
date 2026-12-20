@@ -1,7 +1,9 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import videos from '../data/home-videos.json';
-export default function HomeVideos(){
+import demoVideos from '../data/home-videos.json';
+import type {CmsContent} from '../lib/cms';
+export default function HomeVideos({content=[]}:{content?:CmsContent[]}){
+ const live=content.filter(c=>c.type==='video'&&c.videoUrl);const videos=live.length?live.map(c=>({title:c.title,url:c.videoUrl!,image:c.image||'/brand/logo-480.png'})):demoVideos;
  const [selected,setSelected]=useState(0),[playing,setPlaying]=useState(false),[height,setHeight]=useState(430);
  const left=useRef<HTMLDivElement>(null);const video=videos[selected];
  useEffect(()=>{if(!left.current)return;const observer=new ResizeObserver(([entry])=>setHeight(Math.ceil(entry.contentRect.height)));observer.observe(left.current);return()=>observer.disconnect();},[]);

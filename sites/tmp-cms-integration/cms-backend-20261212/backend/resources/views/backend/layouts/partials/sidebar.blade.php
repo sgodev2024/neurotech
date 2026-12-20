@@ -232,7 +232,8 @@
             </a>
             <div class="collapse" id="marketing">
                 <ul class="nav nav-collapse">
-                    <li class="nav-item {{ activeMenu('admin.marketing.history-search') }}">
+                    <li class="nav-item"><a href="{{ route('admin.marketing.videos.index') }}"><span class="sub-item">Quản lý video</span></a></li>
+<li class="nav-item {{ activeMenu('admin.marketing.history-search') }}">
                         <a href="{{ route('admin.marketing.history-search') }}">
                             <span class="sub-item">Danh sách từ khóa tìm kiếm</span>
                         </a>

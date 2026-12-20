@@ -39,7 +39,7 @@ class AdminAccess
             'CategoryController','AttributeController','AttributeValueController','OriginController','FuelController' => 'categories',
             'BrandController' => 'brands', 'CatalogReviewController','CatalogCategoryMappingController','CatalogCollectionController' => 'catalog',
             'OrderController','QuoteRequestController' => 'orders','NewsController' => 'news','PageController' => 'pages',
-            'PromotionController','PromotionProgramController' => 'promotions','HistorySearchController' => 'marketing',
+            'PromotionController','PromotionProgramController' => 'promotions','HistorySearchController','VideoController' => 'marketing',
             'ContactRequestController' => 'contacts','ContactChannelController','ConfigController','WebsiteStatusController','HomeController' => 'settings',
             'AdminUserController' => 'users','AdminRoleController' => 'roles', default => null,
         };

@@ -60,7 +60,7 @@ export default function Website({page,products,routes,cms}:{page:PageData;produc
   if(c.some(name=>['header-v2','header-v2-pc','header-v2-mb','header-v2-mb-menu'].includes(name)))return <></>;
   if(['script','noscript'].includes(node.name))return <></>;
   if(page.path==='/'&&c.includes('section-slider')&&cms?.sliders?.length)return c.includes('d-sm-block')?<></>:<HomeSlider slides={cms.sliders}/>;
-  if(c.includes('section-videos-v2'))return <HomeVideos/>;
+  if(c.includes('section-videos-v2'))return <HomeVideos content={cms?.content}/>;
   if(c.includes('home-banners-v2'))return <HomeCarousels kind="categories"/>;
   if(c.includes('section-home-brands-v2'))return <HomeCarousels kind="brands"/>;
   if(page.path==='/'&&c.includes('news-v2')&&cms)return <NewsSection articles={cms.content.filter(x=>x.type==='article')}/>;
