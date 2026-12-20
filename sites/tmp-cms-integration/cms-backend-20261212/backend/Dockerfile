@@ -7,10 +7,11 @@ COPY resources ./resources
 RUN npm run build
 
 FROM php:8.3-apache-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends curl unzip git libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libicu-dev libonig-dev \
- && docker-php-ext-configure gd --with-freetype --with-jpeg \
+RUN apt-get update && apt-get install -y --no-install-recommends curl unzip git libzip-dev libwebp-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev libicu-dev libonig-dev \
+ && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
  && docker-php-ext-install -j$(nproc) pdo_mysql mbstring zip gd intl bcmath exif \
  && a2enmod rewrite && rm -rf /var/lib/apt/lists/*
+RUN printf 'upload_max_filesize=64M\npost_max_size=96M\nmax_file_uploads=20\nmax_input_time=300\nmax_execution_time=300\n' > /usr/local/etc/php/conf.d/uploads.ini
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 WORKDIR /var/www/html
 COPY . .
