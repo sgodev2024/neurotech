@@ -111,6 +111,7 @@ class StorefrontController extends Controller
         return response()->json(['data' => [
             'products' => $products, 'categories' => $categories->map(fn ($c) => ['id' => $c->id, 'parentId' => $c->category_parent_id, 'name' => $c->name, 'slug' => $c->slug, 'description' => strip_tags($c->description ?? ''), 'seoTitle'=>$c->title_seo,'seoDescription'=>$c->description_seo]),
             'taxonomy' => $taxonomy, 'brands' => $brands, 'content' => $this->contentData(),
+            'sliders' => \App\Models\Slider::orderByDesc('id')->get()->map(fn ($slide) => ['id' => $slide->id, 'image' => showImage($slide->url), 'alt' => 'Neurotech Care']),
             'settings' => ['salesHotline'=>$this->salesHotline(), 'contactChannels'=>$this->contactChannels(), 'homeSections' => collect([['best', 'Sản phẩm nổi bật'], ...$roots->map(fn ($c, $i) => ['category-'.$i, $c->name])->all(), ['video', 'Video vận hành'], ['articles', 'Kiến thức máy xây dựng']])->map(fn ($v) => ['id' => $v[0], 'title' => $v[1], 'enabled' => true]), 'tracking' => ['gtm' => '', 'ga4' => '', 'ads' => '', 'meta' => ''], 'feedEnabled' => false],
             'indexable' => app(\App\Services\WebsiteAvailability::class)->status()['indexable'],
         ]])->header('Cache-Control','no-store');
