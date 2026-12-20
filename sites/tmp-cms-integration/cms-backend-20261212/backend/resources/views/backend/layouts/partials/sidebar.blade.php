@@ -33,12 +33,7 @@
                 </li>
 @endif
 
-                <li class="nav-item">
-                    <a target="_blank" href="{{ url('/') }}" class="collapsed">
-                        <i class="fas fa-home"></i>
-                        <p>Quay lại trang chủ</p>
-                    </a>
-                </li>
+                
 
                 @if(\App\Services\AdminAccess::allows(auth('admin')->user(),'orders'))
 <li class="nav-item">
@@ -65,13 +60,7 @@
                 </li>
 @endif
 
-                @if(\App\Services\AdminAccess::allows(auth('admin')->user(),'catalog'))
-<li class="nav-item {{ request()->routeIs('admin.catalog-review.*') ? 'active' : '' }}">
-                    <a href="{{ route('admin.catalog-review.index') }}">
-                        <i class="fas fa-file-import"></i><p>Nhập & duyệt sản phẩm</p>
-                    </a>
-                </li>
-@endif
+                
 
                 @if(\App\Services\AdminAccess::allows(auth('admin')->user(),'products') || \App\Services\AdminAccess::allows(auth('admin')->user(),'categories') || \App\Services\AdminAccess::allows(auth('admin')->user(),'brands'))
 <li class="nav-item {{ request()->routeIs('admin.product.*') || request()->routeIs('admin.category.*') || request()->routeIs('admin.attributes.*') || request()->routeIs('admin.brands.*') ? 'active submenu' : '' }}">
