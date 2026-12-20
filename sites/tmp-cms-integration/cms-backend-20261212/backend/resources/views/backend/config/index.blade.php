@@ -33,15 +33,7 @@
                             @enderror
                         </div>
 
-                        <div class="col-md-6 mb-3">
-                            <label for="warehouse" class="form-label">Kho hàng</label>
-                            <input type="text" id="warehouse" name="warehouse"
-                                class="form-control @error('warehouse') is-invalid @enderror"
-                                placeholder="Enter warehouse" value="{{ old('warehouse', $config->warehouse ?? '') }}">
-                            @error('warehouse')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+
 
                         <div class="col-md-6 mb-3">
                             <label for="phone" class="form-label">Số điện thoại</label>
@@ -131,16 +123,7 @@
                             @enderror
                         </div>
                         
-                        <div class="col-md-12 mb-3">
-                            <div class="mb-3">
-                                <label for="content" class="form-label">Copyright2</label>
-                                <textarea id="content" name="copyright2" class="form-control @error('content') is-invalid @enderror" rows="5"
-                                    placeholder="Enter content">{{ old('copyright', $config->copyright2 ?? '') }}</textarea>
-                                @error('content')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
