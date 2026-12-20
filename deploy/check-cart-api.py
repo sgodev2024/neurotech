@@ -25,7 +25,7 @@ try:
  page=get('/gio-hang/');assert 'data-cart-page="redesigned"' in page
  status,payload=request('cart/items/'+str(p['id']),{},'DELETE');assert status==200 and not payload['data']
  assert 'data-cart-page="redesigned"' in get('/gio-hang/')
- assert 'clone-workflow' in get('/thanh-toan/')
+ assert 'data-checkout-page="redesigned"' in get('/thanh-toan/')
  print(json.dumps({'passed':True,'csrfAndSession':True,'addUpdateDelete':True,'cartCheckoutPages':True,'enabledPayments':data['settings']['paymentMethods']}))
 
 finally:
