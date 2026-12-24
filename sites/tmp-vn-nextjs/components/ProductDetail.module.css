@@ -55,3 +55,5 @@
 
 .productVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101820}
 .thumbnails button{position:relative}.videoBadge{position:absolute;left:5px;right:5px;bottom:6px;background:#102c41e8;border-radius:5px;color:#fff;font-size:11px;padding:5px;line-height:1.3}
+
+.videoThumbnail{display:block;width:100%;height:100%;object-fit:contain;background:#101820;pointer-events:none}

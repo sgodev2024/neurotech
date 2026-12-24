@@ -18,7 +18,7 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
  const [ratingFilter,setRatingFilter]=useState(0);
  const demo=product.sellMode==='DEMO'||!product.backendId;
  const gallery=[
-  ...(product.videos||[]).map(video=>({type:'video' as const,url:video.url,poster:video.poster||product.images[0]||'/brand/logo-480.png'})),
+  ...(product.videos||[]).map(video=>({type:'video' as const,url:video.url,poster:video.poster||''})),
   ...(product.images.length?product.images:['/brand/logo-480.png']).map(url=>({type:'image' as const,url,poster:''})),
  ];
  const selectedMedia=gallery[image]||gallery[0];
@@ -60,11 +60,11 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
     <div className={styles.overview}>
      <section className={styles.gallery} aria-label="Hình ảnh sản phẩm">
       <div className={styles.mainImage}>
-       {selectedMedia.type==='video'?<video key={selectedMedia.url} className={styles.productVideo} controls playsInline preload="metadata" poster={selectedMedia.poster} aria-label={'Video giới thiệu '+product.name} onError={()=>setMessage('Không tải được video. Vui lòng thử lại sau.')}><source src={selectedMedia.url}/>Trình duyệt chưa hỗ trợ phát video.</video>:<button className={styles.imageButton} onClick={()=>setZoom(true)} aria-label="Phóng to hình ảnh sản phẩm"><img src={selectedMedia.url} alt={product.name}/></button>}
+       {selectedMedia.type==='video'?<video key={selectedMedia.url} className={styles.productVideo} controls playsInline preload="auto" onLoadedMetadata={event=>{const video=event.currentTarget;if(video.currentTime===0&&video.duration>0.1)video.currentTime=0.1;}} aria-label={'Video giới thiệu '+product.name} onError={()=>setMessage('Không tải được video. Vui lòng thử lại sau.')}><source src={selectedMedia.url}/>Trình duyệt chưa hỗ trợ phát video.</video>:<button className={styles.imageButton} onClick={()=>setZoom(true)} aria-label="Phóng to hình ảnh sản phẩm"><img src={selectedMedia.url} alt={product.name}/></button>}
        {gallery.length>1&&<><button className={styles.previous} onClick={()=>moveImage(-1)} aria-label="Ảnh trước">‹</button><button className={styles.next} onClick={()=>moveImage(1)} aria-label="Ảnh sau">›</button></>}
        {selectedMedia.type==='image'&&<button className={styles.zoomHint} onClick={()=>setZoom(true)} aria-label="Phóng to ảnh">⌕</button>}
       </div>
-      <div className={styles.thumbnails}>{gallery.map((media,index)=><button key={media.url+index} aria-label={(media.type==='video'?'Xem video ':'Xem ảnh ')+(index+1)} aria-pressed={image===index} onClick={()=>{setImage(index);setZoom(false);}}><img src={media.type==='video'?media.poster:media.url} alt={product.name+' — '+(media.type==='video'?'video':'ảnh')+' '+(index+1)}/>{media.type==='video'&&<span className={styles.videoBadge}>▶ Video</span>}</button>)}</div>
+      <div className={styles.thumbnails}>{gallery.map((media,index)=><button key={media.url+index} aria-label={(media.type==='video'?'Xem video ':'Xem ảnh ')+(index+1)} aria-pressed={image===index} onClick={()=>{setImage(index);setZoom(false);}}>{media.type==='video'?<video className={styles.videoThumbnail} src={media.url} muted playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={event=>{const video=event.currentTarget;if(video.duration>0.1)video.currentTime=0.1;}}/>:<img src={media.url} alt={product.name+' — ảnh '+(index+1)}/>}{media.type==='video'&&<span className={styles.videoBadge}>▶ Video</span>}</button>)}</div>
      </section>
      <section className={styles.info}>
       <h1>{product.name}</h1>
