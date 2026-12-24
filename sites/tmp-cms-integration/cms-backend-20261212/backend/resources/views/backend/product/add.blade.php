@@ -83,6 +83,13 @@
                                     </div>
 
                                     <div class="col-lg-3 mb-3">
+                                        <label for="unit" class="form-label">Quy cách sản phẩm</label>
+                                        <input type="text" name="unit" id="unit" class="form-control @error('unit') is-invalid @enderror"
+                                            required maxlength="30" placeholder="Ví dụ: Lọ 30 viên, Hộp 60 viên" value="{{ old('unit', 'Hộp') }}">
+                                        @error('unit')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                    </div>
+
+                                    <div class="col-lg-3 mb-3">
                                         <label for="module" class="form-label">Module</label>
                                         <input type="text" class="form-control" name="module" id="module"
                                             placeholder="Nhập module" value="{{ old('module') }}">
