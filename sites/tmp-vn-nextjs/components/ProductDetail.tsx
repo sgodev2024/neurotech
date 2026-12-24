@@ -18,8 +18,8 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
  const [ratingFilter,setRatingFilter]=useState(0);
  const demo=product.sellMode==='DEMO'||!product.backendId;
  const gallery=[
-  ...(product.images.length?product.images:['/brand/logo-480.png']).map(url=>({type:'image' as const,url,poster:''})),
   ...(product.videos||[]).map(video=>({type:'video' as const,url:video.url,poster:video.poster||product.images[0]||'/brand/logo-480.png'})),
+  ...(product.images.length?product.images:['/brand/logo-480.png']).map(url=>({type:'image' as const,url,poster:''})),
  ];
  const selectedMedia=gallery[image]||gallery[0];
  const options=product.variants||[];
