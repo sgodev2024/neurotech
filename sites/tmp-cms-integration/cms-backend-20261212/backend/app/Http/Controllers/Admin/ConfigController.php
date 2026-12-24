@@ -362,7 +362,26 @@ class ConfigController extends Controller
     {
         $topic = $request->routeIs('admin.config.partner-banners.save') ? 'partner' : 'health';
         $v=$request->validate(['id'=>'nullable|string','title'=>'required|string|max:150','link'=>'required|string|max:255','position'=>'required|integer|min:0|max:999','status'=>'required|in:draft,published','image'=>'nullable|image|mimes:jpg,jpeg,png,webp|max:2048']);
-        if(!preg_match('~^/(?!/)[^\\\\]*$~',$v['link']))throw \Illuminate\Validation\ValidationException::withMessages(['link'=>'Nhập đường dẫn nội bộ, ví dụ /danh-muc/tieu-hoa/']);
+        $link = trim($v['link']);
+        $validPath = str_starts_with($link, '/') && !str_starts_with($link, '//');
+        $parts = parse_url($link);
+        $validUrl = filter_var($link, FILTER_VALIDATE_URL)
+            && in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            && !isset($parts['user']) && !isset($parts['pass']);
+        if ((!$validPath && !$validUrl) || preg_match('/[\x00-\x20\x7f]/', $link) || str_contains($link, chr(92))) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'link' => 'Nhập đường dẫn bắt đầu bằng / hoặc URL đầy đủ http://, https://.',
+            ]);
+        }
+        if ($validUrl) {
+            $siteHost = parse_url(config('app.frontend_url'), PHP_URL_HOST);
+            if (strtolower($parts['host']) === strtolower((string) $siteHost)) {
+                $link = ($parts['path'] ?? '/')
+                    . (isset($parts['query']) ? '?'.$parts['query'] : '')
+                    . (isset($parts['fragment']) ? '#'.$parts['fragment'] : '');
+            }
+        }
+        $v['link'] = $link;
         $q=\Illuminate\Support\Facades\DB::table('storefront_content')->where('type','banner')->where('topic',$topic);
         $old=!empty($v['id'])?(clone $q)->where('id',$v['id'])->first():null;
         abort_if(!empty($v['id'])&&!$old,404);
