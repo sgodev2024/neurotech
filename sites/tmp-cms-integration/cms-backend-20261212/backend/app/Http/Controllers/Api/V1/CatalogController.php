@@ -34,6 +34,12 @@ class CatalogController extends Controller
             'description' => $description->text($descriptionHtml), 'descriptionHtml' => $descriptionHtml,
             'brand' => $p->brand?->name ?? '', 'brandSlug' => $p->brand?->slug ?? '',
             'images' => collect([showImage($p->image)])->merge($p->images->filter(fn ($media) => $media->isImage())->pluck('image'))->filter()->unique()->values()->map(fn ($image) => ['url' => showImage($image), 'alt' => $p->name])->all(),
+            'videos' => $p->images->filter(fn ($media) => $media->isVideo() && $media->url)
+                ->sortBy('sort_order')->values()->map(fn ($media) => [
+                    'url' => $media->url,
+                    'mimeType' => $media->mime_type,
+                    'poster' => $media->thumbnail_url,
+                ])->all(),
             'attributes' => $p->attributeValues->mapWithKeys(fn ($v) => [$v->attribute?->name ?? (string) $v->attribute_id => $v->value])->all(),
             'shippingFee' => $p->shipping_fee === null ? null : (int) $p->shipping_fee,
             'vatRate' => null, 'documents' => [], 'variants' => [], 'compatibleIds' => [],

@@ -17,6 +17,11 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
  const [zoom,setZoom]=useState(false);
  const [ratingFilter,setRatingFilter]=useState(0);
  const demo=product.sellMode==='DEMO'||!product.backendId;
+ const gallery=[
+  ...(product.images.length?product.images:['/brand/logo-480.png']).map(url=>({type:'image' as const,url,poster:''})),
+  ...(product.videos||[]).map(video=>({type:'video' as const,url:video.url,poster:video.poster||product.images[0]||'/brand/logo-480.png'})),
+ ];
+ const selectedMedia=gallery[image]||gallery[0];
  const options=product.variants||[];
  const price=demo&&options[variant]?.price?options[variant].price:product.price;
  const unit=demo&&options[variant]?.name?options[variant].name:product.unit;
@@ -47,7 +52,7 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
   }catch(error){setMessage(error instanceof Error?error.message:'Chưa thể thêm vào giỏ hàng.');}
   finally{setBusy(false);}
  }
- function moveImage(direction:number){setImage(current=>(current+direction+product.images.length)%product.images.length);}
+ function moveImage(direction:number){setImage(current=>(current+direction+gallery.length)%gallery.length);}
  return <main className={styles.page} data-product-detail="neurotech">
   <div className={styles.container}>
    <nav className={styles.breadcrumb} aria-label="Đường dẫn"><Link href="/">Trang chủ</Link><span>›</span><Link href="/san-pham">Sản phẩm</Link><span>›</span><span>{product.name}</span></nav>
@@ -55,11 +60,11 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
     <div className={styles.overview}>
      <section className={styles.gallery} aria-label="Hình ảnh sản phẩm">
       <div className={styles.mainImage}>
-       <button className={styles.imageButton} onClick={()=>setZoom(true)} aria-label="Phóng to hình ảnh sản phẩm"><img src={product.images[image]||'/brand/logo-480.png'} alt={product.name}/></button>
-       {product.images.length>1&&<><button className={styles.previous} onClick={()=>moveImage(-1)} aria-label="Ảnh trước">‹</button><button className={styles.next} onClick={()=>moveImage(1)} aria-label="Ảnh sau">›</button></>}
-       <button className={styles.zoomHint} onClick={()=>setZoom(true)} aria-label="Phóng to ảnh">⌕</button>
+       {selectedMedia.type==='video'?<video key={selectedMedia.url} className={styles.productVideo} controls playsInline preload="metadata" poster={selectedMedia.poster} aria-label={'Video giới thiệu '+product.name} onError={()=>setMessage('Không tải được video. Vui lòng thử lại sau.')}><source src={selectedMedia.url}/>Trình duyệt chưa hỗ trợ phát video.</video>:<button className={styles.imageButton} onClick={()=>setZoom(true)} aria-label="Phóng to hình ảnh sản phẩm"><img src={selectedMedia.url} alt={product.name}/></button>}
+       {gallery.length>1&&<><button className={styles.previous} onClick={()=>moveImage(-1)} aria-label="Ảnh trước">‹</button><button className={styles.next} onClick={()=>moveImage(1)} aria-label="Ảnh sau">›</button></>}
+       {selectedMedia.type==='image'&&<button className={styles.zoomHint} onClick={()=>setZoom(true)} aria-label="Phóng to ảnh">⌕</button>}
       </div>
-      <div className={styles.thumbnails}>{product.images.map((src,index)=><button key={src+index} aria-label={'Xem ảnh '+(index+1)} aria-pressed={image===index} onClick={()=>setImage(index)}><img src={src} alt={product.name+' — ảnh '+(index+1)}/></button>)}</div>
+      <div className={styles.thumbnails}>{gallery.map((media,index)=><button key={media.url+index} aria-label={(media.type==='video'?'Xem video ':'Xem ảnh ')+(index+1)} aria-pressed={image===index} onClick={()=>{setImage(index);setZoom(false);}}><img src={media.type==='video'?media.poster:media.url} alt={product.name+' — '+(media.type==='video'?'video':'ảnh')+' '+(index+1)}/>{media.type==='video'&&<span className={styles.videoBadge}>▶ Video</span>}</button>)}</div>
      </section>
      <section className={styles.info}>
       <h1>{product.name}</h1>
@@ -102,6 +107,6 @@ export default function ProductDetail({product,products,onCartChange}:{product:P
     {related.length>0&&<section className={styles.related}><h2>Sản phẩm liên quan</h2><div className={styles.relatedGrid}>{related.map(item=><article key={item.path}><Link href={item.path}><img src={item.images[0]||'/brand/logo-480.png'} alt={item.name} loading="lazy"/><h3>{item.name}</h3></Link><strong>{item.price?money(item.price):'Liên hệ tư vấn'}</strong><p>{item.unit}</p><Link className={styles.relatedLink} href={item.path}>Xem ngay</Link></article>)}</div></section>}
    </div>
   </div>
-  {zoom&&<div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="Ảnh sản phẩm" onClick={()=>setZoom(false)}><button autoFocus aria-label="Đóng ảnh" onClick={()=>setZoom(false)}>×</button><img src={product.images[image]||'/brand/logo-480.png'} alt={product.name}/></div>}
+  {zoom&&<div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="Ảnh sản phẩm" onClick={()=>setZoom(false)}><button autoFocus aria-label="Đóng ảnh" onClick={()=>setZoom(false)}>×</button><img src={selectedMedia.url} alt={product.name}/></div>}
  </main>;
 }
